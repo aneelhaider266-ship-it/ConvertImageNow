@@ -4,7 +4,7 @@ import Link from "next/link";
 const url = "https://convertimagenow.com/music-tools";
 
 export const metadata: Metadata = {
-  title: "Free Music Tools: Metronome, BPM & Delay Calculator | ConvertImageNow",
+  title: "Free Music Tools: Metronome, BPM & Delay | ConvertImageNow",
   description: "Explore four free browser-based music tools: online metronome, tap tempo BPM counter, BPM-to-milliseconds delay calculator and music timing calculator.",
   alternates: { canonical: url },
   openGraph: {
