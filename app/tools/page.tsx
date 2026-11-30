@@ -89,7 +89,15 @@ const SPECIALIZED_TOOLS = [
   },
 ];
 
-const MUSIC_TOOLS = [\n  { title: "Music Tools", desc: "Open the music timing suite: online metronome, BPM counter, delay time calculator and BPM calculator.", href: "/music-tools" },\n  { title: "Online Metronome", desc: "Adjust BPM, time signatures and beat subdivisions.", href: "/online-metronome" },\n  { title: "Delay Time Calculator", desc: "Convert BPM into tempo-synced delay milliseconds.", href: "/delay-time-calculator" },\n  { title: "BPM Counter / Tap Tempo", desc: "Tap along to estimate a song’s beats per minute.", href: "/bpm-counter" },\n  { title: "BPM Calculator", desc: "Calculate beat, note, bar and music duration.", href: "/bpm-calculator" },\n];\n\nconst UPCOMING = [
+const MUSIC_TOOLS = [
+  { title: "Music Tools", desc: "Open the music timing suite: online metronome, BPM counter, delay time calculator and BPM calculator.", href: "/music-tools" },
+  { title: "Online Metronome", desc: "Adjust BPM, time signatures and beat subdivisions.", href: "/online-metronome" },
+  { title: "Delay Time Calculator", desc: "Convert BPM into tempo-synced delay milliseconds.", href: "/delay-time-calculator" },
+  { title: "BPM Counter / Tap Tempo", desc: "Tap along to estimate a song’s beats per minute.", href: "/bpm-counter" },
+  { title: "BPM Calculator", desc: "Calculate beat, note, bar and music duration.", href: "/bpm-calculator" },
+];
+
+const UPCOMING = [
   "Crop Image",
   "Rotate Image",
   "Convert WebP to JPG",
