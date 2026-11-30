@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Activity, AudioLines, Calculator, Clock3, Music2, Play, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Activity, Calculator, Clock3, Music2, Play, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
 
 type ToolVariant = "metronome" | "delay" | "counter" | "calculator";
 
@@ -29,7 +29,7 @@ function Metronome() {
   const audio = useRef<AudioContext | null>(null);
   const beatRef = useRef(0);
 
-  const click = (accent: boolean) => {
+  const click = useCallback((accent: boolean) => {
     if (!sound || !audio.current) return;
     const ctx = audio.current;
     const oscillator = ctx.createOscillator();
@@ -52,7 +52,7 @@ function Metronome() {
       beatRef.current = (next + 1) % beatsPerBar;
     }, 60000 / bpm / subdivision);
     return () => window.clearInterval(interval);
-  }, [running, bpm, beatsPerBar, subdivision, sound]);
+  }, [running, bpm, beatsPerBar, subdivision, click]);
 
   const start = async () => {
     if (running) { setRunning(false); return; }
