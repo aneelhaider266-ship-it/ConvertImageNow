@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import MusicTool from "@/components/MusicTools";
+export const metadata: Metadata = {title:"BPM Counter – Tap Tempo Online | ConvertImageNow",description:"Tap along with a song to calculate its estimated BPM. Free online tap tempo counter with recent-interval averaging and reset.",alternates:{canonical:"https://convertimagenow.com/bpm-counter"},openGraph:{title:"BPM Counter – Tap Tempo Online | ConvertImageNow",description:"Find a song's tempo by tapping the beat with this free BPM counter.",url:"https://convertimagenow.com/bpm-counter",siteName:"ConvertImageNow",type:"website"}};
+export default function Page(){return <MusicTool variant="counter"/>}
