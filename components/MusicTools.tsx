@@ -173,7 +173,26 @@ export default function MusicTool({ variant }: {variant: ToolVariant}) {
     calculator: { title: "BPM Calculator", intro: "Calculate beat duration, note timing, bar length and total music duration from tempo and time signature.", icon: Calculator },
   }[variant];
   const Icon = details.icon;
+  const routeByVariant = {
+    metronome: "/online-metronome",
+    delay: "/delay-time-calculator",
+    counter: "/bpm-counter",
+    calculator: "/bpm-calculator",
+  } as const;
+  const canonicalUrl = `https://convertimagenow.com${routeByVariant[variant]}`;
+  const appSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: details.title,
+    url: canonicalUrl,
+    description: details.intro,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Any",
+    browserRequirements: "Requires JavaScript and a modern web browser",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  };
   return <div className="container-page py-10 sm:py-14">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
     <nav aria-label="Breadcrumb" className="mb-7 text-sm text-slate-400"><a className="hover:text-white" href="/tools">All tools</a><span className="mx-2">/</span><a className="hover:text-white" href="/music-tools">Music tools</a><span className="mx-2">/</span><span className="text-slate-200">{details.title}</span></nav>
     <div className="mx-auto max-w-3xl">
       <div className="mb-7"><span className="inline-flex items-center gap-2 rounded-full border border-[#398BFF]/30 bg-[#398BFF]/10 px-3 py-1.5 text-xs font-semibold text-[#9cc5ff]"><Icon size={14}/> FREE BROWSER-BASED MUSIC TOOL</span><h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">{details.title}</h1><p className="mt-3 max-w-2xl leading-7 text-slate-300">{details.intro}</p></div>
