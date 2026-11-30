@@ -41,7 +41,7 @@ function Metronome() {
     gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.065);
     oscillator.connect(gain); gain.connect(ctx.destination);
     oscillator.start(); oscillator.stop(ctx.currentTime + 0.07);
-  };
+  }, [sound]);
 
   useEffect(() => {
     if (!running) return;
