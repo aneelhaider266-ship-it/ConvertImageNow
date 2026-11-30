@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import MusicTool from "@/components/MusicTools";
+export const metadata: Metadata = {title:"BPM Calculator – Beat, Bar & Music Timing | ConvertImageNow",description:"Calculate beat duration in milliseconds, note values, bar length and total music duration from BPM and time signature.",alternates:{canonical:"https://convertimagenow.com/bpm-calculator"},openGraph:{title:"BPM Calculator | ConvertImageNow",description:"Calculate music tempo, beat timing, note duration and bar length.",url:"https://convertimagenow.com/bpm-calculator",siteName:"ConvertImageNow",type:"website"}};
+export default function Page(){return <MusicTool variant="calculator"/>}
