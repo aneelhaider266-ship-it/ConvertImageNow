@@ -182,7 +182,17 @@ export default function ToolsPage() {
           ))}
         </div>
 
-        <h2 className="mt-12 text-xl font-semibold text-slate-900 dark:text-white">Music Tools</h2>\n        <div className="mt-4 space-y-3">\n          {MUSIC_TOOLS.map((tool) => (\n            <div key={tool.href} className="flex items-center justify-between rounded-2xl border border-[#398BFF]/30 bg-[#398BFF]/5 p-5">\n              <div className="flex items-center gap-3"><CheckCircle2 className="shrink-0 text-[#70aaff]" size={22} /><div><p className="font-semibold text-slate-900 dark:text-white">{tool.title}</p><p className="text-sm text-slate-600 dark:text-slate-400">{tool.desc}</p></div></div>\n              <Link href={tool.href} className="rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90">Open</Link>\n            </div>\n          ))}\n        </div>\n\n        <h2 className="mt-12 text-xl font-semibold text-slate-900 dark:text-white">Upcoming Tools & Roadmap</h2>
+        <h2 className="mt-12 text-xl font-semibold text-slate-900 dark:text-white">Music Tools</h2>
+        <div className="mt-4 space-y-3">
+          {MUSIC_TOOLS.map((tool) => (
+            <div key={tool.href} className="flex items-center justify-between rounded-2xl border border-[#398BFF]/30 bg-[#398BFF]/5 p-5">
+              <div className="flex items-center gap-3"><CheckCircle2 className="shrink-0 text-[#70aaff]" size={22} /><div><p className="font-semibold text-slate-900 dark:text-white">{tool.title}</p><p className="text-sm text-slate-600 dark:text-slate-400">{tool.desc}</p></div></div>
+              <Link href={tool.href} className="rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90">Open</Link>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="mt-12 text-xl font-semibold text-slate-900 dark:text-white">Upcoming Tools & Roadmap</h2>
         <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {UPCOMING.map((tool) => (
             <li
