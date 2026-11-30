@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import MusicTool from "@/components/MusicTools";
+export const metadata: Metadata = {title:"Delay Time Calculator – BPM to Milliseconds | ConvertImageNow",description:"Convert BPM into tempo-synced delay milliseconds for quarter, dotted, eighth, sixteenth and triplet note values with this free calculator.",alternates:{canonical:"https://convertimagenow.com/delay-time-calculator"},openGraph:{title:"Delay Time Calculator | ConvertImageNow",description:"Calculate tempo-synced audio delay times in milliseconds from BPM.",url:"https://convertimagenow.com/delay-time-calculator",siteName:"ConvertImageNow",type:"website"}};
+export default function Page(){return <MusicTool variant="delay"/>}
