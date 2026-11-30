@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/converter", label: "Image Converter" },
   { href: "/features", label: "Features" },
   { href: "/tools", label: "Tools" },
+  { href: "/music-tools", label: "Music Tools" },
   { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
