@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MusicTool from "@/components/MusicTools";
 
 export const metadata: Metadata = {
-  title: "Online Metronome: Free BPM & Time Signature Tool | ConvertImageNow",
+  title: "Online Metronome: Free BPM Tool | ConvertImageNow",
   description: "Use a free online metronome with adjustable tempo from 30 to 300 BPM, time signatures, beat subdivisions and an accented first beat.",
   alternates: { canonical: "https://convertimagenow.com/online-metronome" },
   openGraph: {
