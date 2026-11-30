@@ -27,10 +27,6 @@ const COLUMNS = [
     title: "Music Tools",
     links: [
       { href: "/music-tools", label: "All Music Tools" },
-      { href: "/online-metronome", label: "Online Metronome" },
-      { href: "/delay-time-calculator", label: "Delay Time Calculator" },
-      { href: "/bpm-counter", label: "BPM Counter" },
-      { href: "/bpm-calculator", label: "BPM Calculator" },
     ],
   },
   {
