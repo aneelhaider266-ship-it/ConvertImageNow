@@ -28,6 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/fmla-calculator`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/svg-to-stl`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${baseUrl}/stl-to-svg`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${baseUrl}/music-tools`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/online-metronome`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/delay-time-calculator`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/bpm-counter`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${baseUrl}/bpm-calculator`, changeFrequency: "weekly", priority: 0.85 },
   ];
 
   // 3. Blog Articles — use each post's real publication/update date.
