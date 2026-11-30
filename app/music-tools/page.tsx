@@ -1,7 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 const url = "https://convertimagenow.com/music-tools";
-export const metadata: Metadata = { title: "Free Online Music Tools: Metronome, BPM & Delay Calculator | ConvertImageNow", description: "Use free browser-based music tools: online metronome, tap BPM counter, tempo-synced delay time calculator and BPM timing calculator.", alternates: { canonical: url }, openGraph: { title: "Free Online Music Tools | ConvertImageNow", description: "Calculate BPM, tap song tempo, set a metronome and convert beats into milliseconds.", url, siteName: "ConvertImageNow", type: "website" } };
+export const metadata: Metadata = {
+  title: "Free Music Tools: Metronome, BPM & Delay Calculator | ConvertImageNow",
+  description: "Explore four free browser-based music tools: online metronome, tap tempo BPM counter, BPM-to-milliseconds delay calculator and music timing calculator.",
+  alternates: { canonical: url },
+  openGraph: {
+    title: "Free Online Music Tools | ConvertImageNow",
+    description: "Set a practice tempo, tap a song's BPM, calculate tempo-synced delay and work out beat or bar duration.",
+    url, siteName: "ConvertImageNow", type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Free Online Music Tools | ConvertImageNow",
+    description: "Set a practice tempo, tap a song's BPM, calculate tempo-synced delay and work out beat or bar duration.",
+  },
+};
 const tools = [
  {href:"/online-metronome",title:"Online Metronome",desc:"Set BPM, time signatures and beat subdivisions with an accented metronome."},
  {href:"/delay-time-calculator",title:"Delay Time Calculator",desc:"Convert BPM into millisecond delay times for quarter, dotted, eighth and triplet notes."},
