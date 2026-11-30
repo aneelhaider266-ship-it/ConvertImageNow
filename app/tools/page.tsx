@@ -89,6 +89,14 @@ const SPECIALIZED_TOOLS = [
   },
 ];
 
+const MUSIC_TOOLS = [
+  { title: "Music Tools", desc: "Open the music timing suite: online metronome, BPM counter, delay time calculator and BPM calculator.", href: "/music-tools" },
+  { title: "Online Metronome", desc: "Adjust BPM, time signatures and beat subdivisions.", href: "/online-metronome" },
+  { title: "Delay Time Calculator", desc: "Convert BPM into tempo-synced delay milliseconds.", href: "/delay-time-calculator" },
+  { title: "BPM Counter / Tap Tempo", desc: "Tap along to estimate a song’s beats per minute.", href: "/bpm-counter" },
+  { title: "BPM Calculator", desc: "Calculate beat, note, bar and music duration.", href: "/bpm-calculator" },
+];
+
 const UPCOMING = [
   "Crop Image",
   "Rotate Image",
@@ -106,7 +114,7 @@ const TOOLS_SCHEMA = {
     "Directory of free browser-based converters, specialized utilities and calculators.",
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: [...LIVE_TOOLS, ...SPECIALIZED_TOOLS].map((tool, index) => ({
+    itemListElement: [...LIVE_TOOLS, ...SPECIALIZED_TOOLS, ...MUSIC_TOOLS].map((tool, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: tool.title,
@@ -169,6 +177,16 @@ export default function ToolsPage() {
                 <CheckCircle2 className="shrink-0 text-blue-400" size={22} />
                 <div><p className="font-semibold text-slate-900 dark:text-white">{tool.title}</p><p className="text-sm text-slate-600 dark:text-slate-400">{tool.desc}</p></div>
               </div>
+              <Link href={tool.href} className="rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90">Open</Link>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="mt-12 text-xl font-semibold text-slate-900 dark:text-white">Music Tools</h2>
+        <div className="mt-4 space-y-3">
+          {MUSIC_TOOLS.map((tool) => (
+            <div key={tool.href} className="flex items-center justify-between rounded-2xl border border-[#398BFF]/30 bg-[#398BFF]/5 p-5">
+              <div className="flex items-center gap-3"><CheckCircle2 className="shrink-0 text-[#70aaff]" size={22} /><div><p className="font-semibold text-slate-900 dark:text-white">{tool.title}</p><p className="text-sm text-slate-600 dark:text-slate-400">{tool.desc}</p></div></div>
               <Link href={tool.href} className="rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90">Open</Link>
             </div>
           ))}

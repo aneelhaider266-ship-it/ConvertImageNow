@@ -24,6 +24,12 @@ const COLUMNS = [
     ],
   },
   {
+    title: "Music Tools",
+    links: [
+      { href: "/music-tools", label: "All Music Tools" },
+    ],
+  },
+  {
     title: "Image Guides",
     links: [
       { href: "/blog/how-to-make-image-file-smaller", label: "Make Image Smaller" },

@@ -868,6 +868,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Music Tools Discovery */}
+      <section className="container-page py-14 sm:py-18">
+        <div className="mx-auto max-w-4xl rounded-3xl border border-[#314969] bg-[#172642] p-7 sm:p-9">
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-[#70aaff]">New tool collection</p>
+          <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">Free Online Music Tools</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Explore browser-based tools for practising tempo, tapping a song's BPM, calculating delay milliseconds and estimating music timing.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {[
+              { href: "/music-tools", label: "Explore All Music Tools" },
+              { href: "/online-metronome", label: "Online Metronome" },
+              { href: "/delay-time-calculator", label: "Delay Time Calculator" },
+              { href: "/bpm-counter", label: "BPM Counter" },
+              { href: "/bpm-calculator", label: "BPM Calculator" },
+            ].map((tool) => (
+              <Link key={tool.href} href={tool.href} className="rounded-full border border-[#3b5274] px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-[#398BFF] hover:text-white">
+                {tool.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Banner */}
       <section className="container-page py-16 sm:py-20">
         <div className="relative overflow-hidden rounded-3xl bg-slate-900 px-8 py-14 text-center text-white shadow-2xl dark:border dark:border-[#314969] sm:px-16">

@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/converter", label: "Image Converter" },
   { href: "/features", label: "Features" },
   { href: "/tools", label: "Tools" },
+  { href: "/music-tools", label: "Music Tools" },
   { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
@@ -42,13 +43,13 @@ export default function Header() {
         {/* Desktop navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden h-16 items-center gap-7 lg:flex"
+          className="hidden h-16 items-center gap-4 xl:gap-7 lg:flex"
         >
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="flex h-16 items-center text-sm font-medium text-slate-300 transition-colors hover:text-white"
+              className="flex h-16 items-center text-xs font-medium text-slate-300 transition-colors hover:text-white xl:text-sm"
             >
               {link.label}
             </Link>
