@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 const url = "https://convertimagenow.com/music-tools";
 
@@ -53,6 +54,8 @@ export default function MusicToolsPage() {
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Free Online Music Tools</h1>
         <p className="mt-4 leading-7 text-slate-300">Use practical browser-based tools for tempo, rhythm and music timing. Whether you are practising an instrument, producing a track, setting an audio delay or estimating a song's duration, choose the calculator that fits the task.</p>
       </div>
+
+      <div className="mx-auto mt-8 max-w-5xl overflow-hidden rounded-2xl border border-[#314969] bg-[#101B33]"><Image src="/music-tools-overview.png" alt="Overview of four browser-based music tools for metronome, delay timing, BPM counting and BPM calculation" width={1536} height={1024} priority className="h-auto w-full object-cover" sizes="(max-width: 768px) 100vw, 1024px" /></div>
 
       <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
         {tools.map((tool, index) => (
