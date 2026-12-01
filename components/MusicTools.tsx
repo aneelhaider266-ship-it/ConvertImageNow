@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Activity, Calculator, Clock3, Music2, Play, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
 
 type ToolVariant = "metronome" | "delay" | "counter" | "calculator";
@@ -173,6 +174,12 @@ export default function MusicTool({ variant }: {variant: ToolVariant}) {
     calculator: { title: "BPM Calculator", intro: "Calculate beat duration, note timing, bar length and total music duration from tempo and time signature.", icon: Calculator },
   }[variant];
   const Icon = details.icon;
+  const heroImage = {
+    metronome: { src: "/online-metronome.jpg", alt: "Online metronome with digital tempo display and beat controls" },
+    delay: { src: "/delay-time-calculator.jpg", alt: "Audio delay waveform with repeated echoes for BPM-synced timing" },
+    counter: { src: "/bpm-counter.jpg", alt: "Tap tempo BPM counter interface with rhythmic pulse indicators" },
+    calculator: { src: "/bpm-calculator.jpg", alt: "BPM calculator interface for beat, bar and music duration" },
+  }[variant];
   const routeByVariant = {
     metronome: "/online-metronome",
     delay: "/delay-time-calculator",
@@ -196,6 +203,7 @@ export default function MusicTool({ variant }: {variant: ToolVariant}) {
     <nav aria-label="Breadcrumb" className="mb-7 text-sm text-slate-400"><a className="hover:text-white" href="/tools">All tools</a><span className="mx-2">/</span><a className="hover:text-white" href="/music-tools">Music tools</a><span className="mx-2">/</span><span className="text-slate-200">{details.title}</span></nav>
     <div className="mx-auto max-w-3xl">
       <div className="mb-7"><span className="inline-flex items-center gap-2 rounded-full border border-[#398BFF]/30 bg-[#398BFF]/10 px-3 py-1.5 text-xs font-semibold text-[#9cc5ff]"><Icon size={14}/> FREE BROWSER-BASED MUSIC TOOL</span><h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">{details.title}</h1><p className="mt-3 max-w-2xl leading-7 text-slate-300">{details.intro}</p></div>
+      <div className="mb-8 overflow-hidden rounded-2xl border border-[#314969] bg-[#101B33]"><Image src={heroImage.src} alt={heroImage.alt} width={1536} height={1024} priority className="h-auto w-full object-cover" sizes="(max-width: 768px) 100vw, 768px" /></div>
       {variant === "metronome" && <Metronome/>}
       {variant === "delay" && <DelayCalculator/>}
       {variant === "counter" && <TapCounter/>}
