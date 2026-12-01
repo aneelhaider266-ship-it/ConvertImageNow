@@ -6,14 +6,14 @@ const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/knitting-gauge-calculator`;
 
 export const metadata: Metadata = {
-  title: "Knitting Gauge Calculator – Calculate Stitches & Rows",
+  title: "Knitting Gauge Calculator: Stitches, Rows & Gauge Math",
   description:
     "Free knitting gauge calculator. Measure stitches and rows from a swatch, compare your gauge with a pattern, adjust stitch counts, and plan project dimensions.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Knitting Gauge Calculator – Calculate Stitches & Rows",
+    title: "Knitting Gauge Calculator: Stitches, Rows & Gauge Math",
     description:
-      "Calculate knitting stitch and row gauge, adjust pattern counts, and estimate stitches for a target size.",
+      "Calculate knitting gauge math, stitches per inch, row gauge, and pattern adjustments from your swatch.",
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
@@ -34,9 +34,9 @@ const FAQS = [
       "Knitting gauge is the number of stitches and rows in a set measurement, commonly 4 inches or 10 centimeters. It helps you estimate the finished size of a knitted project.",
   },
   {
-    question: "How do I calculate my knitting gauge?",
+    question: "How do I calculate knitting gauge math?",
     answer:
-      "Count the stitches and rows in a measured section of your swatch. Divide each count by the measured width or height, then multiply by 4 inches or 10 centimeters to get the standard gauge.",
+      "For knitting gauge math, divide the stitches counted by the swatch width and the rows counted by its height. Multiply each result by 4 inches or 10 centimeters to express standard stitch and row gauge. For example, 20 stitches across 4 inches equals 5 stitches per inch.",
   },
   {
     question: "Should I block my swatch before measuring gauge?",
@@ -137,7 +137,7 @@ export default function KnittingGaugeCalculatorPage() {
             <p className="mt-3 text-sm leading-7">Gauge affects the finished dimensions of a knitted item. If you knit more stitches per inch than the pattern, the fabric may turn out narrower. If you knit fewer stitches per inch, it may turn out wider. Row gauge also affects garment length and shaping. A swatch helps identify these differences before you commit to the full project.</p>
           </section>
           <section>
-            <h2 className="text-2xl font-bold text-white">Stitch gauge and row gauge formulas</h2>
+            <h2 className="text-2xl font-bold text-white">Knitting gauge math: stitch and row formulas</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl border border-[#314969] bg-[#172642] p-4"><p className="font-semibold text-white">Stitch gauge</p><p className="mt-2 font-mono text-sm text-blue-200">Stitches counted ÷ width × 4 in (or 10 cm)</p></div>
               <div className="rounded-xl border border-[#314969] bg-[#172642] p-4"><p className="font-semibold text-white">Row gauge</p><p className="mt-2 font-mono text-sm text-blue-200">Rows counted ÷ height × 4 in (or 10 cm)</p></div>
