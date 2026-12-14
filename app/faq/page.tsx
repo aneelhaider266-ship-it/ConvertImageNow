@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import { FAQ_ITEMS } from "@/lib/faq";
 
 const SITE_URL = "https://convertimagenow.com";
@@ -18,12 +19,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Frequently Asked Questions | ConvertImageNow",
     description:
       "Learn about supported formats, browser processing, and batch conversion.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 

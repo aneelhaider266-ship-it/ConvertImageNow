@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import Link from "next/link";
 import STLToSVGConverter from "@/components/STLToSVGConverter";
 
@@ -15,11 +16,13 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "STL to SVG Converter",
     description: "Slice an STL mesh and export 2D section contours as an SVG in your browser.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 

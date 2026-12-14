@@ -11,11 +11,13 @@ export const metadata: Metadata = {
     url: "https://convertimagenow.com/bpm-counter",
     siteName: "ConvertImageNow",
     type: "website",
+    images: [{ url: "/bpm-counter.jpg", width: 1264, height: 848, alt: "Tap tempo BPM counter interface with rhythmic pulse indicators" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "BPM Counter – Tap Tempo | ConvertImageNow",
     description: "Find a song's estimated tempo by tapping the beat with this free BPM counter.",
+    images: ["/bpm-counter.jpg"],
   },
 };
 

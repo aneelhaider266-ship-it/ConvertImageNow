@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import ToolBreadcrumbs from "@/components/ToolBreadcrumbs";
 import ImageConverter from "@/components/ImageConverter";
 import {
@@ -9,6 +10,8 @@ import {
   Layers,
   Info,
 } from "lucide-react";
+
+import { toolEntityLinks } from "@/lib/schema";
 
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/jpg-to-webp`;
@@ -25,12 +28,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "JPG to WebP Converter – Browser-Based",
     description:
       "Batch convert JPG images to WebP in your browser. Test the resulting images on your website to assess performance.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 
@@ -99,6 +104,7 @@ const FAQ_SCHEMA = {
 const SOFTWARE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  ...toolEntityLinks(PAGE_URL),
   name: "JPG to WebP Converter",
   operatingSystem: "All",
   applicationCategory: "MultimediaApplication",
@@ -112,11 +118,17 @@ const SOFTWARE_SCHEMA = {
   description:
     "Free, browser-based utility to bulk convert JPG images to WebP format locally without server uploads to improve website load times.",
   url: PAGE_URL,
+  featureList: [
+    "JPG to WebP conversion in the browser",
+    "Batch processing with ZIP download",
+    "Adjustable WebP quality",
+    "No server upload, account or watermark",
+  ],
 };
 
 export default function JpgToWebpPage() {
   return (
-    <main className="container-page relative overflow-hidden pb-24 pt-16 sm:pb-32 sm:pt-24">
+    <div className="container-page relative overflow-hidden pb-24 pt-16 sm:pb-32 sm:pt-24">
       <ToolBreadcrumbs label="JPG to WebP Converter" href="/jpg-to-webp" />
       {/* Background Decorators */}
       <div
@@ -412,6 +424,6 @@ export default function JpgToWebpPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

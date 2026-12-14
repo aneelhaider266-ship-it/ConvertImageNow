@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import Link from "next/link";
 import { Zap, BookOpen, ArrowRight } from "lucide-react";
 
@@ -19,12 +20,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "About ConvertImageNow | Browser-Based Converter",
     description:
       "Browser-based image conversion for supported formats.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 

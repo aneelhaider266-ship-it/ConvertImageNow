@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import {
   Zap,
   Lock,
@@ -26,12 +27,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "ConvertImageNow Features | Browser-Based Tools",
     description:
       "Browser-based processing, batch downloads, and no account requirement.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 

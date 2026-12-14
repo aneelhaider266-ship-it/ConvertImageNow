@@ -17,6 +17,14 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/favicon.ico',
+        destination: '/icon',
+      },
+    ];
+  },
   async redirects() {
     return [
       // Enforce the declared non-www canonical host for every route.
@@ -24,6 +32,13 @@ const nextConfig = {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.convertimagenow.com' }],
         destination: 'https://convertimagenow.com/:path*',
+        permanent: true,
+      },
+      // HEIC decoding is not implemented; send the tool URL directly to the
+      // complete guide in one permanent hop rather than presenting a broken tool.
+      {
+        source: '/heic-to-jpg',
+        destination: '/blog/how-to-convert-heic-to-jpg',
         permanent: true,
       },
       // Consolidate overlapping HEIC guidance into the more complete device-specific guide.

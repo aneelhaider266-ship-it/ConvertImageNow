@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
+import Link from "next/link";
 import ToolBreadcrumbs from "@/components/ToolBreadcrumbs";
 import KnittingGaugeCalculator from "@/components/KnittingGaugeCalculator";
 
@@ -17,12 +19,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Knitting Gauge Calculator",
     description:
       "Measure your knitting gauge and adjust stitch and row counts for your project.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
   robots: { index: true, follow: true },
 };
@@ -100,9 +104,9 @@ export default function KnittingGaugeCalculatorPage() {
       <section className="border-b border-[#263956] bg-gradient-to-b from-[#172642] to-[#101B33] py-10 sm:py-14">
         <div className="container-page">
           <nav aria-label="Breadcrumb" className="text-xs text-slate-400">
-            <a href="/" className="hover:text-blue-300">Home</a>
+            <Link href="/" className="hover:text-blue-300">Home</Link>
             <span className="mx-2">/</span>
-            <a href="/tools" className="hover:text-blue-300">Tools</a>
+            <Link href="/tools" className="hover:text-blue-300">Tools</Link>
             <span className="mx-2">/</span>
             <span className="text-slate-200">Knitting Gauge Calculator</span>
           </nav>
@@ -119,7 +123,7 @@ export default function KnittingGaugeCalculatorPage() {
         </div>
       </section>
 
-      <main className="container-page py-8 sm:py-12">
+      <div className="container-page py-8 sm:py-12">
         <KnittingGaugeCalculator />
 
         <article className="mx-auto mt-16 max-w-4xl space-y-10 text-slate-300">
@@ -142,7 +146,7 @@ export default function KnittingGaugeCalculatorPage() {
               <div className="rounded-xl border border-[#314969] bg-[#172642] p-4"><p className="font-semibold text-white">Stitch gauge</p><p className="mt-2 font-mono text-sm text-blue-200">Stitches counted ÷ width × 4 in (or 10 cm)</p></div>
               <div className="rounded-xl border border-[#314969] bg-[#172642] p-4"><p className="font-semibold text-white">Row gauge</p><p className="mt-2 font-mono text-sm text-blue-200">Rows counted ÷ height × 4 in (or 10 cm)</p></div>
             </div>
-            <p className="mt-3 text-sm leading-7">For pattern adjustments, a useful estimate is: pattern stitch count × your stitch gauge ÷ pattern stitch gauge. Treat the result as a planning calculation, not a replacement for checking the pattern's shaping and stitch-repeat instructions.</p>
+            <p className="mt-3 text-sm leading-7">For pattern adjustments, a useful estimate is: pattern stitch count × your stitch gauge ÷ pattern stitch gauge. Treat the result as a planning calculation, not a replacement for checking the pattern’s shaping and stitch-repeat instructions.</p>
           </section>
           <section id="faq">
             <h2 className="text-2xl font-bold text-white">Frequently asked questions</h2>
@@ -154,7 +158,7 @@ export default function KnittingGaugeCalculatorPage() {
             </div>
           </section>
         </article>
-      </main>
+      </div>
     </>
   );
 }

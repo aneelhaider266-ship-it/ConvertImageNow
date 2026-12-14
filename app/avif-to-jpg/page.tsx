@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import ToolBreadcrumbs from "@/components/ToolBreadcrumbs";
 import Link from "next/link";
 import ImageConverter from "@/components/ImageConverter";
@@ -13,6 +14,8 @@ import {
   Zap,
   Layers,
 } from "lucide-react";
+
+import { toolEntityLinks } from "@/lib/schema";
 
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/avif-to-jpg`;
@@ -31,12 +34,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "AVIF to JPG Converter | ConvertImageNow",
     description:
       "Convert AVIF images to JPG privately in your browser with no signup or watermark.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 
@@ -140,8 +145,15 @@ const FAQS = [
 const WEB_APP_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  ...toolEntityLinks(PAGE_URL),
   name: "AVIF to JPG Converter",
   url: PAGE_URL,
+  featureList: [
+    "AVIF to JPG conversion where the browser can decode AVIF",
+    "Batch processing with ZIP download",
+    "Adjustable JPG quality",
+    "No server upload, account or watermark",
+  ],
   applicationCategory: "MultimediaApplication",
   operatingSystem: "All",
   browserRequirements: "Requires a modern web browser with HTML5 Canvas support.",
@@ -169,7 +181,7 @@ const FAQ_SCHEMA = {
 
 export default function AvifToJpgPage() {
   return (
-    <main className="container-page relative overflow-hidden pb-24 pt-16 sm:pb-32 sm:pt-24">
+    <div className="container-page relative overflow-hidden pb-24 pt-16 sm:pb-32 sm:pt-24">
       <ToolBreadcrumbs label="AVIF to JPG Converter" href="/avif-to-jpg" />
       {/* Background Decorators */}
       <div
@@ -442,6 +454,6 @@ export default function AvifToJpgPage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

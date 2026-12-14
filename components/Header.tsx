@@ -60,7 +60,7 @@ export default function Header() {
         <div className="flex h-14 shrink-0 items-center gap-1 sm:h-16 sm:gap-2">
           <Link
             href="/converter"
-            className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-[#398BFF] px-2.5 text-[11px] font-semibold text-white transition-transform hover:-translate-y-0.5 sm:h-10 sm:px-4 sm:text-sm"
+            className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-brand-primary px-3 text-[11px] font-semibold text-white transition-transform hover:-translate-y-0.5 sm:px-4 sm:text-sm"
           >
             <span className="sm:hidden">Convert</span><span className="hidden sm:inline">Start Converting</span>
           </Link>
@@ -71,7 +71,7 @@ export default function Header() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-300 hover:bg-[#263956] hover:text-white lg:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-300 hover:bg-[#263956] hover:text-white lg:hidden"
             onClick={() => setMenuOpen((open) => !open)}
           >
             {menuOpen ? (
@@ -96,7 +96,7 @@ export default function Header() {
                 <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-[#263956] hover:text-white"
+                  className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-[#263956] hover:text-white"
                 >
                   {link.label}
                 </Link>

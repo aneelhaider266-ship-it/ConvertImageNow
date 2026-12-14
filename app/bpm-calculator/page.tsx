@@ -11,11 +11,13 @@ export const metadata: Metadata = {
     url: "https://convertimagenow.com/bpm-calculator",
     siteName: "ConvertImageNow",
     type: "website",
+    images: [{ url: "/bpm-calculator.jpg", width: 1264, height: 848, alt: "BPM calculator interface for beat, bar and music duration" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "BPM Calculator | ConvertImageNow",
     description: "Work out beat timing, note length, bar duration and total music time from BPM.",
+    images: ["/bpm-calculator.jpg"],
   },
 };
 

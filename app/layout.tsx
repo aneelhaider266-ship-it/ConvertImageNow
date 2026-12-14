@@ -52,6 +52,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        {/* The direct Google tag snippet is intentional; it was verified to load before hydration. */}
+        {/* eslint-disable-next-line @next/next/next-script-for-ga */}
         <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-HVE3DZHGFR"

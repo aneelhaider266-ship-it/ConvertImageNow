@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import Link from "next/link";
 import { CheckCircle2, Clock } from "lucide-react";
 
@@ -19,12 +20,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Free Online Tools & Converters | ConvertImageNow",
     description:
       "Convert, compress, and resize supported images in your browser. Selected image files are processed locally.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 
@@ -58,6 +61,16 @@ const LIVE_TOOLS = [
     title: "Image Compressor",
     desc: "Adjust output quality for JPG and WebP; compare results before downloading",
     href: "/image-compressor",
+  },
+  {
+    title: "WebP to JPG Converter",
+    desc: "Convert WebP images to JPG in the universal converter",
+    href: "/converter",
+  },
+  {
+    title: "AVIF to PNG Converter",
+    desc: "Convert supported AVIF images to PNG in the universal converter",
+    href: "/converter",
   },
   {
     title: "Image Resizer",
@@ -97,13 +110,7 @@ const MUSIC_TOOLS = [
   { title: "BPM Calculator", desc: "Calculate beat, note, bar and music duration.", href: "/bpm-calculator" },
 ];
 
-const UPCOMING = [
-  "Crop Image",
-  "Rotate Image",
-  "Convert WebP to JPG",
-  "Convert AVIF to PNG",
-  "Image Optimizer",
-];
+const UPCOMING = ["Crop Image", "Rotate Image", "Image Optimizer"];
 
 const TOOLS_SCHEMA = {
   "@context": "https://schema.org",
@@ -114,7 +121,9 @@ const TOOLS_SCHEMA = {
     "Directory of free browser-based converters, specialized utilities and calculators.",
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: [...LIVE_TOOLS, ...SPECIALIZED_TOOLS, ...MUSIC_TOOLS].map((tool, index) => ({
+    itemListElement: [...LIVE_TOOLS, ...SPECIALIZED_TOOLS, ...MUSIC_TOOLS]
+      .filter((tool, index, tools) => tools.findIndex((item) => item.href === tool.href) === index)
+      .map((tool, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: tool.title,
@@ -147,7 +156,7 @@ export default function ToolsPage() {
         <div className="space-y-3">
           {LIVE_TOOLS.map((tool) => (
             <div
-              key={tool.href}
+              key={tool.title}
               className="flex items-center justify-between rounded-2xl border border-brand-accent/30 bg-brand-accent/5 p-5 transition-shadow hover:shadow-sm"
             >
               <div className="flex items-center gap-3">
@@ -161,7 +170,7 @@ export default function ToolsPage() {
               </div>
               <Link
                 href={tool.href}
-                className="rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                className="inline-flex min-h-11 items-center rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               >
                 Open
               </Link>
@@ -177,7 +186,7 @@ export default function ToolsPage() {
                 <CheckCircle2 className="shrink-0 text-blue-400" size={22} />
                 <div><p className="font-semibold text-slate-900 dark:text-white">{tool.title}</p><p className="text-sm text-slate-600 dark:text-slate-400">{tool.desc}</p></div>
               </div>
-              <Link href={tool.href} className="rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90">Open</Link>
+              <Link href={tool.href} className="inline-flex min-h-11 items-center rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90">Open</Link>
             </div>
           ))}
         </div>
@@ -187,7 +196,7 @@ export default function ToolsPage() {
           {MUSIC_TOOLS.map((tool) => (
             <div key={tool.href} className="flex items-center justify-between rounded-2xl border border-[#398BFF]/30 bg-[#398BFF]/5 p-5">
               <div className="flex items-center gap-3"><CheckCircle2 className="shrink-0 text-[#70aaff]" size={22} /><div><p className="font-semibold text-slate-900 dark:text-white">{tool.title}</p><p className="text-sm text-slate-600 dark:text-slate-400">{tool.desc}</p></div></div>
-              <Link href={tool.href} className="rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90">Open</Link>
+              <Link href={tool.href} className="inline-flex min-h-11 items-center rounded-full bg-brand-primary px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90">Open</Link>
             </div>
           ))}
         </div>
@@ -214,7 +223,7 @@ export default function ToolsPage() {
             government upload caps, and slow-loading websites.
           </p>
           <p>
-            Supported conversions use your browser's image decoding and Canvas APIs. The exact formats and controls available depend on the selected tool.
+            Supported conversions use your browser’s image decoding and Canvas APIs. The exact formats and controls available depend on the selected tool.
           </p>
           <p>
             Whether you are converting a supported image to another format, adjusting output quality, or changing pixel dimensions, check the result before using it. Batch tools provide individual downloads and ZIP export where available.
