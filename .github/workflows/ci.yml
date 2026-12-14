@@ -41,6 +41,15 @@ jobs:
       - name: Enforce production dependency audit
         run: npm audit --omit=dev --audit-level=high
 
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
       - name: Build Next.js application
         run: npm run build
         env:
