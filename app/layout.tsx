@@ -56,14 +56,14 @@ export default function RootLayout({
         {/* eslint-disable-next-line @next/next/next-script-for-ga */}
         <script
           async
-          src="https://www.googletagmanager.com/gtag/js?id=G-HVE3DZHGFR"
+          src="https://www.googletagmanager.com/gtag/js?id=G-GZYH24KBCR"
         />
         <script
           dangerouslySetInnerHTML={{
             __html: `window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-HVE3DZHGFR');`,
+gtag('config', 'G-GZYH24KBCR');`,
           }}
         />
         <script
