@@ -13,6 +13,8 @@ import {
   Layers,
 } from "lucide-react";
 
+import { toolEntityLinks } from "@/lib/schema";
+
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/png-to-jpg`;
 const OG_IMAGE = `${SITE_URL}/opengraph-image`;
@@ -144,6 +146,7 @@ const FAQ_SCHEMA = {
 const SOFTWARE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  ...toolEntityLinks(PAGE_URL),
   name: "PNG to JPG Converter",
   operatingSystem: "All",
   applicationCategory: "MultimediaApplication",
@@ -156,6 +159,12 @@ const SOFTWARE_SCHEMA = {
   description:
     "Free, browser-based utility to convert PNG images to JPG format locally without server uploads.",
   url: PAGE_URL,
+  featureList: [
+    "PNG to JPG conversion in the browser",
+    "Batch processing with ZIP download",
+    "Adjustable JPG quality",
+    "No server upload, account or watermark",
+  ],
 };
 
 export default function PngToJpgPage() {

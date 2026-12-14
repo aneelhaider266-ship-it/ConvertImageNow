@@ -18,6 +18,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+import { toolEntityLinks } from "@/lib/schema";
+
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/jpg-to-png`;
 
@@ -74,6 +76,7 @@ const BREADCRUMB_SCHEMA = {
 const SOFTWARE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  ...toolEntityLinks(PAGE_URL),
   name: "ConvertImageNow JPG to PNG Converter",
   url: PAGE_URL,
   applicationCategory: "MultimediaApplication",

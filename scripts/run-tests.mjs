@@ -15,8 +15,10 @@ const compile = spawnSync(
     tsc,
     "lib/imageConversion.ts",
     "lib/music.ts",
+    "lib/schema.ts",
     "tests/imageConversion.test.ts",
     "tests/music.test.ts",
+    "tests/schema.test.ts",
     "--outDir",
     ".test-dist",
     "--module",
@@ -43,6 +45,7 @@ const tests = spawnSync(
     "--test",
     ".test-dist/tests/imageConversion.test.js",
     ".test-dist/tests/music.test.js",
+    ".test-dist/tests/schema.test.js",
   ],
   { cwd: root, stdio: "inherit" }
 );

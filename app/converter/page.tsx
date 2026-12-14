@@ -5,6 +5,8 @@ import Link from "next/link";
 import ImageConverter from "@/components/ImageConverter";
 import { ShieldCheck, Gauge, Layers } from "lucide-react";
 
+import { toolEntityLinks } from "@/lib/schema";
+
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/converter`;
 
@@ -73,8 +75,15 @@ const FAQS = [
 const WEB_APP_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  ...toolEntityLinks(PAGE_URL),
   name: "ConvertImageNow Online Image Converter",
   url: PAGE_URL,
+  featureList: [
+    "Batch conversion with ZIP download",
+    "JPG, PNG, WebP and supported AVIF input",
+    "JPG, PNG and WebP output with quality controls",
+    "Files processed locally in the browser, no account or watermark",
+  ],
   applicationCategory: "MultimediaApplication",
   operatingSystem: "All",
   browserRequirements: "Requires HTML5 Canvas and JavaScript support",
@@ -255,6 +264,32 @@ export default function ConverterPage() {
           ))}
         </div>
       </section>
+
+      <nav aria-label="Related image tools" className="mx-auto mt-16 max-w-4xl">
+        <h2 className="text-2xl font-bold">Related image tools</h2>
+        <p className="mt-2 leading-7 text-slate-600 dark:text-slate-300">
+          Need a specific conversion or a smaller file? These free browser-based
+          tools handle the most common next steps.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {[
+            { href: "/png-to-jpg", label: "PNG to JPG converter" },
+            { href: "/jpg-to-png", label: "JPG to PNG converter" },
+            { href: "/jpg-to-webp", label: "JPG to WebP converter" },
+            { href: "/avif-to-jpg", label: "AVIF to JPG converter" },
+            { href: "/image-compressor", label: "Image compressor" },
+            { href: "/image-resizer", label: "Image resizer" },
+          ].map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-4 py-2 text-sm font-medium hover:border-brand-primary hover:text-brand-primary dark:border-slate-700"
+            >
+              {tool.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
 
       <section className="mx-auto mt-16 grid max-w-4xl grid-cols-1 gap-5 sm:grid-cols-3">
         {POINTS.map((point) => (

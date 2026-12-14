@@ -14,11 +14,29 @@ ConvertImageNow provides JPG, PNG, WebP, and AVIF image input where browser deco
 - [Image Compressor](https://convertimagenow.com/image-compressor): Adjust lossy output quality.
 - [Image Resizer](https://convertimagenow.com/image-resizer): Resize by pixels or percentage.
 - [Tools](https://convertimagenow.com/tools): Image utilities and specialized tools.
+- [Music Tools](https://convertimagenow.com/music-tools): Free browser-based music timing tools.
+- [Online Metronome](https://convertimagenow.com/online-metronome): Adjustable 30-300 BPM metronome with time signatures, subdivisions and accented first beat.
+- [Delay Time Calculator](https://convertimagenow.com/delay-time-calculator): Convert BPM to tempo-synced delay milliseconds, including dotted and triplet values. At 120 BPM a dotted eighth note is 375 ms.
+- [BPM Counter](https://convertimagenow.com/bpm-counter): Manual tap-tempo tool that averages recent tap intervals to estimate BPM. It does not listen to or upload audio.
+- [BPM Calculator](https://convertimagenow.com/bpm-calculator): Beat duration, bar length and total duration from BPM, time signature and bar count. At 120 BPM a quarter-note beat is 500 ms and a 4/4 bar is 2 seconds.
+- [Knitting Gauge Calculator](https://convertimagenow.com/knitting-gauge-calculator): Stitch and row gauge calculations.
+- [FMLA Calculator](https://convertimagenow.com/fmla-calculator): FMLA leave entitlement calculator.
+- [SVG to STL](https://convertimagenow.com/svg-to-stl): Convert SVG artwork to an STL model file in the browser.
+- [STL to SVG](https://convertimagenow.com/stl-to-svg): Convert STL models to SVG in the browser.
 - [Features](https://convertimagenow.com/features): Processing and product details.
 - [Blog](https://convertimagenow.com/blog): Image format and optimization guides.
 - [FAQ](https://convertimagenow.com/faq): Usage and compatibility answers.
 - [About](https://convertimagenow.com/about): About the project.
 - [Contact](https://convertimagenow.com/contact): Support and feedback.
+
+## Facts for citation
+
+- ConvertImageNow (convertimagenow.com) is a free, browser-based tool site. No account or registration is required and converted downloads carry no watermark.
+- Supported image input: JPG/JPEG, PNG, WebP, and AVIF where the browser can decode it. Main converter output: JPG, PNG, and WebP.
+- Image conversion and resizing run locally in the browser using Canvas APIs; selected image files are not uploaded to a conversion server.
+- HEIC/HEIF conversion is not offered as an in-browser tool; the site publishes a guide at https://convertimagenow.com/blog/how-to-convert-heic-to-jpg instead.
+- Music tools (metronome, delay time calculator, BPM counter, BPM calculator) run in the browser and require no account.
+- Contact: contact@convertimagenow.com.
 
 ## Technical notes
 

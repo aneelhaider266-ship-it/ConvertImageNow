@@ -11,6 +11,7 @@ import {
   noteDurationMs,
   quarterNoteMs,
 } from "@/lib/music";
+import { breadcrumbSchema, faqPageSchema, toolEntityLinks } from "@/lib/schema";
 
 type ToolVariant = "metronome" | "delay" | "counter" | "calculator";
 
@@ -327,6 +328,37 @@ function BpmCalculator() {
   </div>;
 }
 
+
+const TOOL_FAQS: Record<ToolVariant, { q: string; a: string }[]> = {
+  metronome: [
+    { q: "Can I change the metronome speed while it is running?", a: "Yes. Move the BPM slider or enter a tempo value while the metronome is active; upcoming clicks use the selected tempo." },
+    { q: "Does the metronome work if I switch browser tabs?", a: "It is designed to run in the browser, but background-tab power and timer throttling can affect timing. Keep the page in the foreground for the most reliable practice." },
+    { q: "What is the accented first beat?", a: "The first beat of each bar uses a higher-pitched click to make the start of each measure easier to identify." },
+  ],
+  delay: [
+    { q: "How do I calculate delay time from BPM?", a: "Divide 60,000 by BPM to get a quarter-note duration in milliseconds, then multiply by the selected note value." },
+    { q: "What is a dotted eighth-note delay?", a: "A dotted eighth note lasts three quarters of a quarter note. At 120 BPM, that is 375 milliseconds." },
+    { q: "Does this calculator set my audio plugin?", a: "No. It calculates a timing value for you to enter into your delay effect; it does not connect to or control audio software." },
+  ],
+  counter: [
+    { q: "How many taps do I need?", a: "Two taps provide an initial interval. Four or more evenly spaced taps usually give a more stable estimate." },
+    { q: "Why does the BPM reading change?", a: "Small differences in tap timing change the average interval. Keep tapping steadily to refine the estimate." },
+    { q: "Can tap tempo identify a song automatically?", a: "No. This is a manual tap-tempo tool; it does not listen to or upload audio." },
+  ],
+  calculator: [
+    { q: "How long is one beat at 120 BPM?", a: "A quarter-note beat at 120 BPM lasts 500 milliseconds, or half a second." },
+    { q: "How long is a 4/4 bar at 120 BPM?", a: "A 4/4 bar has four quarter-note beats, so it lasts 2 seconds at 120 BPM." },
+    { q: "Does the calculator include repeats or tempo changes?", a: "No. It calculates a steady-tempo estimate from the BPM, meter and bar count you enter." },
+  ],
+};
+
+const TOOL_FEATURES: Record<ToolVariant, string[]> = {
+  metronome: ["Adjustable tempo from 30 to 300 BPM", "Time signatures with accented first beat", "Beat subdivisions", "Runs in the browser with no account required"],
+  delay: ["BPM to millisecond delay conversion", "Dotted and triplet note values", "Runs in the browser with no account required"],
+  counter: ["Manual tap-tempo BPM estimate", "Averages recent tap intervals", "Does not listen to or upload audio"],
+  calculator: ["Beat and note duration from BPM", "Bar length and total duration calculation", "Runs in the browser with no account required"],
+};
+
 export default function MusicTool({ variant }: {variant: ToolVariant}) {
   const details = {
     metronome: { title: "Online Metronome", intro: "Keep a steady pulse with an adjustable online metronome. Set your tempo, choose a time signature and hear an accent on the first beat of each bar.", icon: Music2 },
@@ -351,16 +383,26 @@ export default function MusicTool({ variant }: {variant: ToolVariant}) {
   const appSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
+    ...toolEntityLinks(canonicalUrl),
     name: details.title,
     url: canonicalUrl,
     description: details.intro,
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Any",
     browserRequirements: "Requires JavaScript and a modern web browser",
+    featureList: TOOL_FEATURES[variant],
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
+  const faqSchema = faqPageSchema(TOOL_FAQS[variant], canonicalUrl);
+  const crumbsSchema = breadcrumbSchema([
+    { name: "All tools", url: "https://convertimagenow.com/tools" },
+    { name: "Music tools", url: "https://convertimagenow.com/music-tools" },
+    { name: details.title, url: canonicalUrl },
+  ]);
   return <div className="container-page py-10 sm:py-14">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbsSchema) }} />
     <nav aria-label="Breadcrumb" className="mb-7 text-sm text-slate-400"><a className="hover:text-white" href="/tools">All tools</a><span className="mx-2">/</span><a className="hover:text-white" href="/music-tools">Music tools</a><span className="mx-2">/</span><span className="text-slate-200">{details.title}</span></nav>
     <div className="mx-auto max-w-3xl">
       <div className="mb-7"><span className="inline-flex items-center gap-2 rounded-full border border-[#398BFF]/30 bg-[#398BFF]/10 px-3 py-1.5 text-xs font-semibold text-[#9cc5ff]"><Icon size={14}/> FREE BROWSER-BASED MUSIC TOOL</span><h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">{details.title}</h1><p className="mt-3 max-w-2xl leading-7 text-slate-300">{details.intro}</p></div>
@@ -398,23 +440,7 @@ export default function MusicTool({ variant }: {variant: ToolVariant}) {
       </section>
       <section className="mt-8 space-y-3">
         <h2 className="text-xl font-bold text-white">Frequently asked questions</h2>
-        {(variant === "metronome" ? [
-          ["Can I change the metronome speed while it is running?","Yes. Move the BPM slider or enter a tempo value while the metronome is active; upcoming clicks use the selected tempo."],
-          ["Does the metronome work if I switch browser tabs?","It is designed to run in the browser, but background-tab power and timer throttling can affect timing. Keep the page in the foreground for the most reliable practice."],
-          ["What is the accented first beat?","The first beat of each bar uses a higher-pitched click to make the start of each measure easier to identify."]
-        ] : variant === "delay" ? [
-          ["How do I calculate delay time from BPM?","Divide 60,000 by BPM to get a quarter-note duration in milliseconds, then multiply by the selected note value."],
-          ["What is a dotted eighth-note delay?","A dotted eighth note lasts three quarters of a quarter note. At 120 BPM, that is 375 milliseconds."],
-          ["Does this calculator set my audio plugin?","No. It calculates a timing value for you to enter into your delay effect; it does not connect to or control audio software."]
-        ] : variant === "counter" ? [
-          ["How many taps do I need?","Two taps provide an initial interval. Four or more evenly spaced taps usually give a more stable estimate."],
-          ["Why does the BPM reading change?","Small differences in tap timing change the average interval. Keep tapping steadily to refine the estimate."],
-          ["Can tap tempo identify a song automatically?","No. This is a manual tap-tempo tool; it does not listen to or upload audio."]
-        ] : [
-          ["How long is one beat at 120 BPM?","A quarter-note beat at 120 BPM lasts 500 milliseconds, or half a second."],
-          ["How long is a 4/4 bar at 120 BPM?","A 4/4 bar has four quarter-note beats, so it lasts 2 seconds at 120 BPM."],
-          ["Does the calculator include repeats or tempo changes?","No. It calculates a steady-tempo estimate from the BPM, meter and bar count you enter."]
-        ]).map(([q,a]) => <details key={q} className="rounded-xl border border-[#314969] bg-[#172642]/60 p-4"><summary className="cursor-pointer font-medium text-white">{q}</summary><p className="mt-2 text-sm leading-6 text-slate-300">{a}</p></details>)}
+        {TOOL_FAQS[variant].map(({ q, a }) => <details key={q} className="rounded-xl border border-[#314969] bg-[#172642]/60 p-4"><summary className="cursor-pointer font-medium text-white">{q}</summary><p className="mt-2 text-sm leading-6 text-slate-300">{a}</p></details>)}
       </section>
       <section className="mt-8 rounded-2xl border border-[#314969] bg-[#172642]/70 p-5"><h2 className="font-semibold text-white">Calculation and timing notes</h2><p className="mt-2 text-sm leading-6 text-slate-300">These tools run in your browser and do not require an account. Timing values are mathematical estimates based on the BPM and rhythmic settings you enter. Audio playback and metronome precision can be affected by your device, browser scheduling and background-tab restrictions.</p></section>
       <div className="mt-9 flex flex-wrap gap-3">{[{href:"/online-metronome",label:"Online Metronome"},{href:"/delay-time-calculator",label:"Delay Time Calculator"},{href:"/bpm-counter",label:"BPM Counter"},{href:"/bpm-calculator",label:"BPM Calculator"}].filter(x=>x.href!==({metronome:"/online-metronome",delay:"/delay-time-calculator",counter:"/bpm-counter",calculator:"/bpm-calculator"}[variant])).map(x=><a key={x.href} href={x.href} className="rounded-full border border-[#3b5274] px-4 py-2 text-xs font-medium text-slate-300 hover:border-[#398BFF] hover:text-white">{x.label}</a>)}</div>

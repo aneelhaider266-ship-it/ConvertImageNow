@@ -15,6 +15,8 @@ import {
   Layers,
 } from "lucide-react";
 
+import { toolEntityLinks } from "@/lib/schema";
+
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/avif-to-jpg`;
 
@@ -143,8 +145,15 @@ const FAQS = [
 const WEB_APP_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  ...toolEntityLinks(PAGE_URL),
   name: "AVIF to JPG Converter",
   url: PAGE_URL,
+  featureList: [
+    "AVIF to JPG conversion where the browser can decode AVIF",
+    "Batch processing with ZIP download",
+    "Adjustable JPG quality",
+    "No server upload, account or watermark",
+  ],
   applicationCategory: "MultimediaApplication",
   operatingSystem: "All",
   browserRequirements: "Requires a modern web browser with HTML5 Canvas support.",

@@ -11,6 +11,8 @@ import {
   Info,
 } from "lucide-react";
 
+import { toolEntityLinks } from "@/lib/schema";
+
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/jpg-to-webp`;
 
@@ -102,6 +104,7 @@ const FAQ_SCHEMA = {
 const SOFTWARE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  ...toolEntityLinks(PAGE_URL),
   name: "JPG to WebP Converter",
   operatingSystem: "All",
   applicationCategory: "MultimediaApplication",
@@ -115,6 +118,12 @@ const SOFTWARE_SCHEMA = {
   description:
     "Free, browser-based utility to bulk convert JPG images to WebP format locally without server uploads to improve website load times.",
   url: PAGE_URL,
+  featureList: [
+    "JPG to WebP conversion in the browser",
+    "Batch processing with ZIP download",
+    "Adjustable WebP quality",
+    "No server upload, account or watermark",
+  ],
 };
 
 export default function JpgToWebpPage() {

@@ -16,6 +16,8 @@ import {
   FileCheck,
 } from "lucide-react";
 
+import { toolEntityLinks } from "@/lib/schema";
+
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/image-compressor`;
 
@@ -81,6 +83,7 @@ const BREADCRUMB_SCHEMA = {
 const SOFTWARE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  ...toolEntityLinks(PAGE_URL),
   name: "ConvertImageNow Free Online Image Compressor",
   url: PAGE_URL,
   applicationCategory: "MultimediaApplication",

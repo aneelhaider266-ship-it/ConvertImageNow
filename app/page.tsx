@@ -275,13 +275,17 @@ export default function HomePage() {
         description:
           "Free online browser-based tools for image conversion, compression, and resizing.",
         inLanguage: "en-US",
+        publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: "ConvertImageNow",
         url: `${SITE_URL}/`,
-        description: "Provider of free browser-based image conversion and image utility tools.",
+        logo: `${SITE_URL}/apple-icon`,
+        email: "contact@convertimagenow.com",
+        description:
+          "Provider of free browser-based image conversion, compression, resizing and music tools. Supported image processing runs locally in the browser with no account or watermark.",
       },
       {
         "@type": "WebApplication",
