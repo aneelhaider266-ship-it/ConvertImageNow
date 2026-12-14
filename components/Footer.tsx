@@ -27,6 +27,10 @@ const COLUMNS = [
     title: "Music Tools",
     links: [
       { href: "/music-tools", label: "All Music Tools" },
+      { href: "/online-metronome", label: "Online Metronome" },
+      { href: "/delay-time-calculator", label: "Delay Time Calculator" },
+      { href: "/bpm-counter", label: "BPM Counter" },
+      { href: "/bpm-calculator", label: "BPM Calculator" },
     ],
   },
   {
@@ -69,9 +73,9 @@ export default function Footer() {
   return (
     <footer className="border-t border-[#263956] bg-[#101B33] text-slate-100">
       <div className="container-page mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-6">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:grid-cols-7">
           {/* Brand Col */}
-          <div className="col-span-2 md:col-span-1">
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 font-semibold">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-primary text-white">
                 <ImageIcon size={18} />
@@ -96,7 +100,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-xs text-slate-500 transition-colors hover:text-brand-primary dark:text-slate-300 dark:hover:text-white"
+                      className="inline-flex min-h-8 items-center text-xs text-slate-500 transition-colors hover:text-brand-primary dark:text-slate-300 dark:hover:text-white"
                     >
                       {link.label}
                     </Link>

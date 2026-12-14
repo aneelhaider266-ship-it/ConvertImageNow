@@ -11,11 +11,13 @@ export const metadata: Metadata = {
     url: "https://convertimagenow.com/online-metronome",
     siteName: "ConvertImageNow",
     type: "website",
+    images: [{ url: "/online-metronome.jpg", width: 1264, height: 848, alt: "Online metronome with digital tempo display and beat controls" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Online Metronome | ConvertImageNow",
     description: "Set BPM, choose a meter and practise with adjustable beat subdivisions.",
+    images: ["/online-metronome.jpg"],
   },
 };
 

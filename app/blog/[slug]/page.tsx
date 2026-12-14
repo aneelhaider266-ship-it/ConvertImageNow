@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { BLOG_POSTS } from '@/lib/blog';
 import BlogContent from '@/components/BlogContent';
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from '@/lib/metadata';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -55,13 +56,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: post.date,
       modifiedTime: post.updatedDate || post.date,
       authors: [post.author || 'ConvertImageNow'],
-      images: post.image ? [{ url: post.image }] : undefined,
+      images: post.image ? [{ url: post.image }] : [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title: metaTitle,
       description: metaDescription,
-      images: post.image ? [post.image] : undefined,
+      images: post.image ? [post.image] : [DEFAULT_TWITTER_IMAGE],
     },
   };
 }
@@ -97,7 +98,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       url: 'https://convertimagenow.com',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://convertimagenow.com/logo.png',
+        url: 'https://convertimagenow.com/apple-icon',
       },
     },
     mainEntityOfPage: {
@@ -117,7 +118,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#101B33] text-slate-100">
+    <div className="min-h-screen bg-[#101B33] text-slate-100">
       {/* Article and breadcrumb structured data */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
@@ -145,6 +146,6 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         <BlogContent content={post.content} />
       </article>
-    </main>
+    </div>
   );
 }

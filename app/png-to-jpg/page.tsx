@@ -15,7 +15,7 @@ import {
 
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/png-to-jpg`;
-const OG_IMAGE = `${SITE_URL}/png-to-jpg/og-image.webp`;
+const OG_IMAGE = `${SITE_URL}/opengraph-image`;
 
 export const metadata: Metadata = {
   title: "PNG to JPG Converter – Convert PNG to JPG Online Free",
@@ -160,7 +160,7 @@ const SOFTWARE_SCHEMA = {
 
 export default function PngToJpgPage() {
   return (
-    <main className="container-page relative overflow-hidden pb-20 pt-16 sm:pb-32 sm:pt-24">
+    <div className="container-page relative overflow-hidden pb-20 pt-16 sm:pb-32 sm:pt-24">
       <ToolBreadcrumbs label="PNG to JPG Converter" href="/png-to-jpg" />
       <div
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom,white_5%,transparent_90%)] dark:bg-[radial-gradient(#1f2937_1px,transparent_1px)]"
@@ -428,6 +428,6 @@ export default function PngToJpgPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

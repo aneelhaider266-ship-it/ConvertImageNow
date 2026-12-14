@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import ToolBreadcrumbs from "@/components/ToolBreadcrumbs";
 import Link from "next/link";
 import ImageConverter from "@/components/ImageConverter";
@@ -21,12 +22,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Free Online Image Converter | ConvertImageNow",
     description:
       "Browser-based conversion for JPG, PNG, WebP, and supported AVIF inputs.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 
@@ -99,7 +102,7 @@ const FAQ_SCHEMA = {
 
 export default function ConverterPage() {
   return (
-    <main className="container-page py-14 sm:py-20">
+    <div className="container-page py-14 sm:py-20">
       <ToolBreadcrumbs label="Free Online Image Converter" href="/converter" />
       <script
         type="application/ld+json"
@@ -271,6 +274,6 @@ export default function ConverterPage() {
           </div>
         ))}
       </section>
-    </main>
+    </div>
   );
 }

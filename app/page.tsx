@@ -873,7 +873,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-4xl rounded-3xl border border-[#314969] bg-[#172642] p-7 sm:p-9">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#70aaff]">New tool collection</p>
           <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl">Free Online Music Tools</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Explore browser-based tools for practising tempo, tapping a song's BPM, calculating delay milliseconds and estimating music timing.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300">Explore browser-based tools for practising tempo, tapping a song’s BPM, calculating delay milliseconds and estimating music timing.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {[
               { href: "/music-tools", label: "Explore All Music Tools" },

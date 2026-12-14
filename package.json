@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "NODE_OPTIONS='--max-old-space-size=3072' next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint app components lib tests --ext .ts,.tsx",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {
     "next": "15.5.29",

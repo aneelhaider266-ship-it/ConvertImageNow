@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, Clock, HelpCircle, ShieldCheck } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 
 const SITE_URL = "https://convertimagenow.com";
 const PAGE_URL = `${SITE_URL}/contact`;
@@ -19,6 +20,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | ConvertImageNow Support",
+    description:
+      "Reach out to ConvertImageNow for assistance, feedback, and inquiries regarding our free online image tools.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 

@@ -3,6 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Activity, Calculator, Clock3, Music2, Play, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
+import {
+  bpmFromTapTimes,
+  clampNumber,
+  formatDuration,
+  NOTE_VALUES,
+  noteDurationMs,
+  quarterNoteMs,
+} from "@/lib/music";
 
 type ToolVariant = "metronome" | "delay" | "counter" | "calculator";
 
@@ -10,14 +18,50 @@ const panel = "rounded-2xl border border-[#314969] bg-[#172642] p-5 sm:p-7";
 const field = "mt-2 w-full rounded-xl border border-[#3b5274] bg-[#101B33] px-4 py-3 text-base text-white outline-none transition focus:border-[#398BFF] focus:ring-2 focus:ring-[#398BFF]/20";
 const primary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#398BFF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50";
 
-const NOTE_VALUES: Record<string, number> = {
-  "Whole note": 4, "Half note": 2, "Quarter note": 1, "Dotted quarter": 1.5,
-  "Eighth note": 0.5, "Dotted eighth": 0.75, "Eighth-note triplet": 1 / 3,
-  "Sixteenth note": 0.25, "Dotted sixteenth": 0.375, "Sixteenth-note triplet": 1 / 6,
-};
-
 function NumberField({ label, value, onChange, min = 1, max = 999 }: {label: string; value: number; onChange: (v: number) => void; min?: number; max?: number}) {
-  return <label className="block text-sm font-medium text-slate-300">{label}<input className={field} type="number" min={min} max={max} value={value} onChange={(e) => onChange(Math.min(max, Math.max(min, Number(e.target.value) || min)))} /></label>;
+  const [text, setText] = useState(String(value));
+  const [focused, setFocused] = useState(false);
+  const parsed = Number(text);
+  const invalid = text.trim() === "" || !Number.isFinite(parsed) || parsed < min || parsed > max;
+
+  useEffect(() => {
+    if (!focused) setText(String(value));
+  }, [focused, value]);
+
+  return (
+    <label className="block text-sm font-medium text-slate-300">
+      {label}
+      <input
+        className={field}
+        type="number"
+        inputMode="decimal"
+        min={min}
+        max={max}
+        value={text}
+        aria-invalid={invalid}
+        onFocus={() => setFocused(true)}
+        onChange={(event) => {
+          const nextText = event.target.value;
+          setText(nextText);
+          const nextValue = Number(nextText);
+          if (nextText.trim() !== "" && Number.isFinite(nextValue) && nextValue >= min && nextValue <= max) {
+            onChange(nextValue);
+          }
+        }}
+        onBlur={() => {
+          setFocused(false);
+          const nextValue = clampNumber(Number(text), min, max);
+          setText(String(nextValue));
+          onChange(nextValue);
+        }}
+      />
+      {invalid && (
+        <span className="mt-1 block text-xs text-amber-300">
+          Enter a value from {min} to {max}.
+        </span>
+      )}
+    </label>
+  );
 }
 
 function Metronome() {
@@ -27,75 +71,197 @@ function Metronome() {
   const [running, setRunning] = useState(false);
   const [sound, setSound] = useState(true);
   const [beat, setBeat] = useState(0);
-  const audio = useRef<AudioContext | null>(null);
-  const beatRef = useRef(0);
-  const subdivisionRef = useRef(0);
+  const [audioError, setAudioError] = useState("");
 
-  const click = useCallback((accent: boolean) => {
-    if (!sound || !audio.current) return;
+  const audio = useRef<AudioContext | null>(null);
+  const schedulerTimer = useRef<number | null>(null);
+  const animationFrame = useRef<number | null>(null);
+  const nextNoteTime = useRef(0);
+  const currentBeat = useRef(0);
+  const currentSubdivision = useRef(0);
+  const visualQueue = useRef<Array<{ beat: number; time: number }>>([]);
+  const activeSources = useRef<Set<OscillatorNode>>(new Set());
+
+  const settings = useRef({ bpm, beatsPerBar, subdivision, sound });
+  useEffect(() => {
+    settings.current = { bpm, beatsPerBar, subdivision, sound };
+    if (currentBeat.current >= beatsPerBar) currentBeat.current = 0;
+    if (currentSubdivision.current >= subdivision) currentSubdivision.current = 0;
+  }, [bpm, beatsPerBar, subdivision, sound]);
+
+  const stopScheduledClicks = useCallback(() => {
+    activeSources.current.forEach((source) => {
+      try {
+        source.stop();
+      } catch {
+        // The source may already have ended.
+      }
+      source.disconnect();
+    });
+    activeSources.current.clear();
+  }, []);
+
+  const scheduleClick = useCallback((accent: boolean, time: number) => {
     const ctx = audio.current;
+    if (!ctx || !settings.current.sound) return;
+
     const oscillator = ctx.createOscillator();
     const gain = ctx.createGain();
     oscillator.type = "sine";
-    oscillator.frequency.value = accent ? 1150 : 780;
-    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(accent ? 0.22 : 0.12, ctx.currentTime + 0.004);
-    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.065);
-    oscillator.connect(gain); gain.connect(ctx.destination);
-    oscillator.start(); oscillator.stop(ctx.currentTime + 0.07);
-  }, [sound]);
+    oscillator.frequency.setValueAtTime(accent ? 1150 : 780, time);
+    gain.gain.setValueAtTime(0.0001, time);
+    gain.gain.exponentialRampToValueAtTime(accent ? 0.22 : 0.12, time + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.065);
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    activeSources.current.add(oscillator);
+    oscillator.onended = () => {
+      activeSources.current.delete(oscillator);
+      oscillator.disconnect();
+      gain.disconnect();
+    };
+    oscillator.start(time);
+    oscillator.stop(time + 0.07);
+  }, []);
+
+  const scheduler = useCallback(() => {
+    const ctx = audio.current;
+    if (!ctx) return;
+
+    // Schedule against the audio clock, not the JavaScript timer callback.
+    // This keeps the pulse stable even if the timer itself fires late.
+    while (nextNoteTime.current < ctx.currentTime + 0.12) {
+      const { bpm: currentBpm, beatsPerBar: currentBeats, subdivision: currentSubdivisions } = settings.current;
+      const beatToShow = currentBeat.current;
+      const accent = beatToShow === 0 && currentSubdivision.current === 0;
+
+      scheduleClick(accent, nextNoteTime.current);
+      visualQueue.current.push({ beat: beatToShow, time: nextNoteTime.current });
+
+      const secondsPerSubdivision = 60 / currentBpm / currentSubdivisions;
+      nextNoteTime.current += secondsPerSubdivision;
+      currentSubdivision.current += 1;
+      if (currentSubdivision.current >= currentSubdivisions) {
+        currentSubdivision.current = 0;
+        currentBeat.current = (beatToShow + 1) % currentBeats;
+      }
+    }
+  }, [scheduleClick]);
+
+  const draw = useCallback(() => {
+    const ctx = audio.current;
+    if (!ctx) return;
+
+    while (
+      visualQueue.current.length > 0 &&
+      visualQueue.current[0].time <= ctx.currentTime
+    ) {
+      const next = visualQueue.current.shift();
+      if (next) setBeat(next.beat);
+    }
+    animationFrame.current = window.requestAnimationFrame(draw);
+  }, []);
+
+  const stop = useCallback(() => {
+    if (schedulerTimer.current !== null) {
+      window.clearInterval(schedulerTimer.current);
+      schedulerTimer.current = null;
+    }
+    if (animationFrame.current !== null) {
+      window.cancelAnimationFrame(animationFrame.current);
+      animationFrame.current = null;
+    }
+    visualQueue.current = [];
+    stopScheduledClicks();
+    setRunning(false);
+  }, [stopScheduledClicks]);
 
   useEffect(() => {
-    if (!running) return;
-    const interval = window.setInterval(() => {
-      const currentBeat = beatRef.current;
-      setBeat(currentBeat);
-      click(currentBeat === 0 && subdivisionRef.current === 0);
-      subdivisionRef.current += 1;
-      if (subdivisionRef.current >= subdivision) {
-        subdivisionRef.current = 0;
-        beatRef.current = (currentBeat + 1) % beatsPerBar;
+    return () => {
+      stop();
+      if (audio.current) {
+        void audio.current.close();
+        audio.current = null;
       }
-    }, 60000 / bpm / subdivision);
-    return () => window.clearInterval(interval);
-  }, [running, bpm, beatsPerBar, subdivision, click]);
+    };
+  }, [stop]);
 
   const start = async () => {
-    if (running) { setRunning(false); return; }
-    const Ctx = window.AudioContext;
-    if (Ctx) {
-      if (!audio.current) audio.current = new Ctx();
-      if (audio.current.state === "suspended") await audio.current.resume();
+    if (running) {
+      stop();
+      return;
     }
-    beatRef.current = 0; subdivisionRef.current = 0; setBeat(0); setRunning(true);
+
+    setAudioError("");
+    const AudioContextConstructor =
+      window.AudioContext ||
+      (window as typeof window & { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+
+    if (!AudioContextConstructor) {
+      setAudioError("Web Audio is not supported in this browser, so the metronome cannot play.");
+      return;
+    }
+
+    try {
+      if (!audio.current) audio.current = new AudioContextConstructor();
+      if (audio.current.state === "suspended") await audio.current.resume();
+    } catch {
+      setAudioError("Your browser blocked audio playback. Tap Start again or check the browser sound settings.");
+      return;
+    }
+
+    currentBeat.current = 0;
+    currentSubdivision.current = 0;
+    visualQueue.current = [];
+    setBeat(0);
+    nextNoteTime.current = audio.current.currentTime + 0.06;
+    setRunning(true);
+    scheduler();
+    schedulerTimer.current = window.setInterval(scheduler, 25);
+    animationFrame.current = window.requestAnimationFrame(draw);
+  };
+
+  const toggleSound = () => {
+    setSound((current) => {
+      if (current) stopScheduledClicks();
+      return !current;
+    });
   };
 
   return <div className="space-y-6">
     <div className={panel}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><p className="text-sm text-slate-400">Current tempo</p><div className="mt-1 flex items-baseline gap-2"><span className="text-5xl font-bold tabular-nums text-white">{bpm}</span><span className="text-lg text-slate-400">BPM</span></div></div>
-        <button type="button" onClick={() => setSound(!sound)} className="rounded-xl border border-[#3b5274] p-3 text-slate-200" aria-label={sound ? "Mute metronome" : "Enable metronome"}>{sound ? <Volume2 /> : <VolumeX />}</button>
+        <button type="button" onClick={toggleSound} className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#3b5274] p-3 text-slate-200" aria-label={sound ? "Mute metronome" : "Enable metronome"}>{sound ? <Volume2 /> : <VolumeX />}</button>
       </div>
-      <input aria-label="Tempo in beats per minute" className="mt-7 w-full accent-[#398BFF]" type="range" min="30" max="300" value={bpm} onChange={e => setBpm(Number(e.target.value))}/>
-      <div className="mt-2 flex justify-between text-xs text-slate-400"><span>30 BPM</span><span>300 BPM</span></div>
+      <div className="mt-6 grid items-end gap-4 sm:grid-cols-[1fr_150px]">
+        <div>
+          <label htmlFor="metronome-tempo-slider" className="text-sm font-medium text-slate-300">Tempo slider</label>
+          <input id="metronome-tempo-slider" aria-label="Tempo in beats per minute" className="mt-3 w-full accent-[#398BFF]" type="range" min="30" max="300" value={bpm} onChange={e => setBpm(Number(e.target.value))}/>
+          <div className="mt-2 flex justify-between text-xs text-slate-400"><span>30 BPM</span><span>300 BPM</span></div>
+        </div>
+        <NumberField label="Tempo value (BPM)" value={bpm} onChange={setBpm} min={30} max={300}/>
+      </div>
       <div className="mt-6 flex items-center justify-center gap-3" aria-label={`Beat ${beat + 1} of ${beatsPerBar}`}>
         {Array.from({length: beatsPerBar}, (_, i) => <span key={i} className={`h-4 w-4 rounded-full transition-all ${running && beat === i ? "scale-125 bg-[#70aaff] shadow-[0_0_18px_#398BFF]" : i === 0 ? "bg-[#398BFF]/50" : "bg-[#526987]"}`} />)}
       </div>
+      {audioError && <p role="alert" className="mt-5 rounded-xl border border-red-400/40 bg-red-500/10 p-3 text-sm text-red-100">{audioError}</p>}
       <button type="button" onClick={start} className={`${primary} mt-7 w-full`}>{running ? <><Square size={17}/> Stop metronome</> : <><Play size={17}/> Start metronome</>}</button>
     </div>
     <div className="grid gap-4 sm:grid-cols-2">
-      <label className="block text-sm font-medium text-slate-300">Time signature<select className={field} value={beatsPerBar} onChange={e => {setBeatsPerBar(Number(e.target.value)); beatRef.current = 0; subdivisionRef.current = 0; setBeat(0);}}>{[2,3,4,5,6,7,8,9,12].map(n=><option key={n} value={n}>{n}/4</option>)}</select></label>
-      <label className="block text-sm font-medium text-slate-300">Subdivision<select className={field} value={subdivision} onChange={e => {setSubdivision(Number(e.target.value)); subdivisionRef.current = 0;}}><option value={1}>Quarter notes</option><option value={2}>Eighth notes</option><option value={4}>Sixteenth notes</option></select></label>
+      <label className="block text-sm font-medium text-slate-300">Time signature<select className={field} value={beatsPerBar} onChange={e => {setBeatsPerBar(Number(e.target.value)); currentBeat.current = 0; currentSubdivision.current = 0; setBeat(0);}}>{[2,3,4,5,6,7,8,9,12].map(n=><option key={n} value={n}>{n}/4</option>)}</select></label>
+      <label className="block text-sm font-medium text-slate-300">Subdivision<select className={field} value={subdivision} onChange={e => {setSubdivision(Number(e.target.value)); currentSubdivision.current = 0;}}><option value={1}>Quarter notes</option><option value={2}>Eighth notes</option><option value={4}>Sixteenth notes</option></select></label>
     </div>
-    <p className="text-xs leading-relaxed text-slate-400">The first beat of each bar receives a higher-pitched accent. Keep this page open while the metronome is running; browser background throttling can affect timing.</p>
+    <p className="text-xs leading-relaxed text-slate-400">The first beat of each bar receives a higher-pitched accent. Clicks are scheduled on the browser audio clock for steadier timing; keep this page in the foreground for the most reliable visual beat indicator.</p>
   </div>;
 }
 
 function DelayCalculator() {
   const [bpm, setBpm] = useState(120);
   const [note, setNote] = useState("Quarter note");
-  const quarter = 60000 / bpm;
-  const ms = quarter * NOTE_VALUES[note];
+  const quarter = quarterNoteMs(bpm);
+  const ms = noteDurationMs(bpm, note);
   return <div className="space-y-5">
     <div className={panel}>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -116,14 +282,10 @@ function TapCounter() {
   const [bpm, setBpm] = useState<number | null>(null);
   const lastTap = useRef(0);
   const tap = () => {
-    const now = Date.now();
+    const now = performance.now();
     const next = now - lastTap.current > 2500 ? [now] : [...taps, now].slice(-9);
     lastTap.current = now; setTaps(next);
-    if (next.length >= 2) {
-      const intervals = next.slice(1).map((t, i) => t - next[i]).filter(v => v > 0);
-      const average = intervals.reduce((a,b)=>a+b,0) / intervals.length;
-      setBpm(Math.round(60000 / average));
-    } else setBpm(null);
+    setBpm(bpmFromTapTimes(next));
   };
   const reset = () => {setTaps([]); setBpm(null); lastTap.current = 0;};
   return <div className="space-y-5">
@@ -143,10 +305,9 @@ function BpmCalculator() {
   const [beats, setBeats] = useState(4);
   const [bars, setBars] = useState(8);
   const [note, setNote] = useState("Quarter note");
-  const beatMs = 60000 / bpm;
+  const beatMs = quarterNoteMs(bpm);
   const barSeconds = beatMs * beats / 1000;
   const totalSeconds = barSeconds * bars;
-  const fmt = (n: number) => `${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,"0")}`;
   return <div className="space-y-5">
     <div className={panel}>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -158,9 +319,9 @@ function BpmCalculator() {
     </div>
     <div className="grid gap-3 sm:grid-cols-2">
       <div className={panel}><p className="text-sm text-slate-400">Quarter-note duration</p><p className="mt-2 text-3xl font-bold text-white">{beatMs.toFixed(2)} <span className="text-base text-[#70aaff]">ms</span></p></div>
-      <div className={panel}><p className="text-sm text-slate-400">{note} duration</p><p className="mt-2 text-3xl font-bold text-white">{(beatMs*NOTE_VALUES[note]).toFixed(2)} <span className="text-base text-[#70aaff]">ms</span></p></div>
+      <div className={panel}><p className="text-sm text-slate-400">{note} duration</p><p className="mt-2 text-3xl font-bold text-white">{noteDurationMs(bpm, note).toFixed(2)} <span className="text-base text-[#70aaff]">ms</span></p></div>
       <div className={panel}><p className="text-sm text-slate-400">One bar ({beats}/4)</p><p className="mt-2 text-3xl font-bold text-white">{barSeconds.toFixed(2)} <span className="text-base text-[#70aaff]">sec</span></p></div>
-      <div className={panel}><p className="text-sm text-slate-400">Duration for {bars} bars</p><p className="mt-2 text-3xl font-bold text-white">{fmt(totalSeconds)} <span className="text-base text-[#70aaff]">min</span></p><p className="mt-1 text-xs text-slate-400">{totalSeconds.toFixed(2)} seconds</p></div>
+      <div className={panel}><p className="text-sm text-slate-400">Duration for {bars} bars</p><p className="mt-2 text-3xl font-bold text-white">{formatDuration(totalSeconds)} <span className="text-base text-[#70aaff]">{totalSeconds >= 3600 ? "hr:min:sec" : "min:sec"}</span></p><p className="mt-1 text-xs text-slate-400">{totalSeconds.toFixed(2)} seconds</p></div>
     </div>
     <p className="text-xs leading-relaxed text-slate-400">Calculations assume a steady tempo, a quarter-note beat and a {beats}/4 time signature. Real performances may vary with tempo changes, pickup bars, rubato and repeats.</p>
   </div>;
@@ -203,7 +364,7 @@ export default function MusicTool({ variant }: {variant: ToolVariant}) {
     <nav aria-label="Breadcrumb" className="mb-7 text-sm text-slate-400"><a className="hover:text-white" href="/tools">All tools</a><span className="mx-2">/</span><a className="hover:text-white" href="/music-tools">Music tools</a><span className="mx-2">/</span><span className="text-slate-200">{details.title}</span></nav>
     <div className="mx-auto max-w-3xl">
       <div className="mb-7"><span className="inline-flex items-center gap-2 rounded-full border border-[#398BFF]/30 bg-[#398BFF]/10 px-3 py-1.5 text-xs font-semibold text-[#9cc5ff]"><Icon size={14}/> FREE BROWSER-BASED MUSIC TOOL</span><h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">{details.title}</h1><p className="mt-3 max-w-2xl leading-7 text-slate-300">{details.intro}</p></div>
-      <div className="mb-8 overflow-hidden rounded-2xl border border-[#314969] bg-[#101B33]"><Image src={heroImage.src} alt={heroImage.alt} width={1536} height={1024} priority className="h-auto w-full object-cover" sizes="(max-width: 768px) 100vw, 768px" /></div>
+      <div className="mb-8 overflow-hidden rounded-2xl border border-[#314969] bg-[#101B33]"><Image src={heroImage.src} alt={heroImage.alt} width={1264} height={848} priority className="h-auto w-full object-cover" sizes="(max-width: 768px) 100vw, 768px" /></div>
       {variant === "metronome" && <Metronome/>}
       {variant === "delay" && <DelayCalculator/>}
       {variant === "counter" && <TapCounter/>}
@@ -218,7 +379,7 @@ export default function MusicTool({ variant }: {variant: ToolVariant}) {
         </>}
         {variant === "delay" && <>
           <h2 className="text-xl font-bold text-white">How BPM-to-millisecond delay works</h2>
-          <p className="mt-3 text-sm leading-7 text-slate-300">The calculator starts with the quarter-note duration: 60,000 milliseconds divided by the song's BPM. At 120 BPM, a quarter note is 500 ms, an eighth note is 250 ms, a dotted eighth is 375 ms, and an eighth-note triplet is about 166.67 ms. Select the rhythmic value that matches the echo you want to hear.</p>
+          <p className="mt-3 text-sm leading-7 text-slate-300">The calculator starts with the quarter-note duration: 60,000 milliseconds divided by the song’s BPM. At 120 BPM, a quarter note is 500 ms, an eighth note is 250 ms, a dotted eighth is 375 ms, and an eighth-note triplet is about 166.67 ms. Select the rhythmic value that matches the echo you want to hear.</p>
           <h3 className="mt-5 font-semibold text-white">Dotted notes and triplets</h3>
           <p className="mt-2 text-sm leading-7 text-slate-300">A dotted note lasts one and a half times its undotted value. A triplet divides the equivalent two-note span into three equal parts. These values create rhythmic delay patterns that can sit more naturally with a track than an arbitrary millisecond setting.</p>
         </>}
@@ -238,7 +399,7 @@ export default function MusicTool({ variant }: {variant: ToolVariant}) {
       <section className="mt-8 space-y-3">
         <h2 className="text-xl font-bold text-white">Frequently asked questions</h2>
         {(variant === "metronome" ? [
-          ["Can I change the metronome speed while it is running?","Yes. Move the BPM slider while the metronome is active; the click interval updates to the selected tempo."],
+          ["Can I change the metronome speed while it is running?","Yes. Move the BPM slider or enter a tempo value while the metronome is active; upcoming clicks use the selected tempo."],
           ["Does the metronome work if I switch browser tabs?","It is designed to run in the browser, but background-tab power and timer throttling can affect timing. Keep the page in the foreground for the most reliable practice."],
           ["What is the accented first beat?","The first beat of each bar uses a higher-pitched click to make the start of each measure easier to identify."]
         ] : variant === "delay" ? [

@@ -16,7 +16,16 @@ import {
 } from "lucide-react";
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
-import { ACCEPTED_INPUT_TYPES, assertImageDimensions, formatBytes } from "@/lib/imageConversion";
+import {
+  ACCEPTED_INPUT_ATTRIBUTE,
+  assertImageDimensions,
+  extensionForBlob,
+  formatBytes,
+  formatLabelForBlob,
+  partitionSupportedImageFiles,
+  RejectedImageFile,
+  uniqueZipName,
+} from "@/lib/imageConversion";
 
 type QueueItem = {
   id: string;
@@ -28,41 +37,13 @@ type QueueItem = {
   resizedBlob?: Blob;
   resizedWidth?: number;
   resizedHeight?: number;
+  resizedFormatLabel?: string;
+  formatChanged?: boolean;
   errorMessage?: string;
 };
 
 let idCounter = 0;
 const nextId = () => `img-${Date.now()}-${idCounter++}`;
-
-function extensionForBlob(blob: Blob): string {
-  switch (blob.type) {
-    case "image/jpeg":
-      return "jpg";
-    case "image/webp":
-      return "webp";
-    case "image/avif":
-      return "avif";
-    case "image/png":
-    default:
-      return "png";
-  }
-}
-
-function uniqueZipName(fileName: string, usedNames: Set<string>): string {
-  const dotIndex = fileName.lastIndexOf(".");
-  const baseName = dotIndex > 0 ? fileName.slice(0, dotIndex) : fileName;
-  const extension = dotIndex > 0 ? fileName.slice(dotIndex) : "";
-  let candidate = fileName;
-  let suffix = 2;
-
-  while (usedNames.has(candidate.toLowerCase())) {
-    candidate = `${baseName} (${suffix})${extension}`;
-    suffix += 1;
-  }
-
-  usedNames.add(candidate.toLowerCase());
-  return candidate;
-}
 
 function clearResizedResults(items: QueueItem[]): QueueItem[] {
   return items.map((item) => {
@@ -73,6 +54,8 @@ function clearResizedResults(items: QueueItem[]): QueueItem[] {
       resizedBlob: undefined,
       resizedWidth: undefined,
       resizedHeight: undefined,
+      resizedFormatLabel: undefined,
+      formatChanged: undefined,
       errorMessage: dimensionsAvailable ? undefined : item.errorMessage,
     };
   });
@@ -97,7 +80,7 @@ function loadImageDimensions(
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("Could not read image dimensions"));
+      reject(new Error("Could not read this image. It may be corrupted, or your browser may not support this format."));
     };
     img.src = url;
   });
@@ -125,16 +108,34 @@ function resizeImageFile(
       const ctx = canvas.getContext("2d");
       if (!ctx) {
         URL.revokeObjectURL(url);
-        reject(new Error("Canvas not supported"));
+        reject(new Error("Your browser could not create an image canvas."));
         return;
       }
+      const extension = file.name.split(".").pop()?.toLowerCase();
+      const mimeType =
+        file.type === "image/jpg"
+          ? "image/jpeg"
+          : ["image/jpeg", "image/png", "image/webp", "image/avif"].includes(
+                file.type
+              )
+            ? file.type
+            : extension === "jpg" || extension === "jpeg"
+              ? "image/jpeg"
+              : extension === "webp"
+                ? "image/webp"
+                : extension === "avif"
+                  ? "image/avif"
+                  : "image/png";
+      if (mimeType === "image/jpeg") {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, targetWidth, targetHeight);
+      }
       ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
-      const mimeType = file.type || "image/png";
       canvas.toBlob(
         (blob) => {
           URL.revokeObjectURL(url);
           if (!blob) {
-            reject(new Error("Resize failed"));
+            reject(new Error("Resize failed. Your browser could not encode this image."));
             return;
           }
           resolve({ blob, width: targetWidth, height: targetHeight });
@@ -145,7 +146,7 @@ function resizeImageFile(
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(new Error("Could not load image"));
+      reject(new Error("Could not load this image. It may be corrupted, or your browser may not support this format."));
     };
     img.src = url;
   });
@@ -160,23 +161,26 @@ export default function ImageResizer() {
   const [lockAspect, setLockAspect] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
+  const [rejectedFiles, setRejectedFiles] = useState<RejectedImageFile[]>([]);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const previewUrlsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
+    const previewUrls = previewUrlsRef.current;
     return () => {
-      previewUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-      previewUrlsRef.current.clear();
+      previewUrls.forEach((url) => URL.revokeObjectURL(url));
+      previewUrls.clear();
     };
   }, []);
 
   const addFiles = useCallback((fileList: FileList | File[]) => {
-    const incoming = Array.from(fileList).filter((file) =>
-      ACCEPTED_INPUT_TYPES.includes(file.type)
+    const { accepted, rejected } = partitionSupportedImageFiles(
+      Array.from(fileList)
     );
+    setRejectedFiles(rejected);
 
-    const items: QueueItem[] = incoming.map((file) => {
+    const items: QueueItem[] = accepted.map((file) => {
       const previewUrl = URL.createObjectURL(file);
       previewUrlsRef.current.add(previewUrl);
       return {
@@ -244,6 +248,7 @@ export default function ImageResizer() {
       });
       return [];
     });
+    setRejectedFiles([]);
   };
 
   const handleWidthChange = (value: number | "") => {
@@ -287,16 +292,21 @@ export default function ImageResizer() {
   const resizeAll = async () => {
     setIsResizing(true);
 
-    setQueue((prev) =>
-      prev.map((item) =>
-        item.originalWidth > 0 && item.originalHeight > 0
-          ? { ...item, status: "pending" }
-          : item
-      )
+    const items = queue.filter(
+      (item) =>
+        item.originalWidth > 0 &&
+        item.originalHeight > 0 &&
+        item.status !== "done"
     );
 
-    const items = queue.filter(
-      (item) => item.originalWidth > 0 && item.originalHeight > 0
+    setQueue((prev) =>
+      prev.map((item) =>
+        item.originalWidth > 0 &&
+        item.originalHeight > 0 &&
+        item.status !== "done"
+          ? { ...item, status: "pending", errorMessage: undefined }
+          : item
+      )
     );
 
     for (const item of items) {
@@ -321,6 +331,13 @@ export default function ImageResizer() {
                   resizedBlob: blob,
                   resizedWidth: width,
                   resizedHeight: height,
+                  resizedFormatLabel: formatLabelForBlob(blob),
+                  formatChanged:
+                    extensionForBlob(blob) !==
+                    (item.file.name.split(".").pop()?.toLowerCase() === "jpeg"
+                      ? "jpg"
+                      : item.file.name.split(".").pop()?.toLowerCase()),
+                  errorMessage: undefined,
                 }
               : queueItem
           )
@@ -391,7 +408,10 @@ export default function ImageResizer() {
     (item) => item.originalWidth === 0 && item.status !== "error"
   );
   const resizableCount = queue.filter(
-    (item) => item.originalWidth > 0 && item.originalHeight > 0
+    (item) =>
+      item.originalWidth > 0 &&
+      item.originalHeight > 0 &&
+      item.status !== "done"
   ).length;
 
   return (
@@ -425,7 +445,7 @@ export default function ImageResizer() {
           name="image-upload"
           type="file"
           multiple
-          accept={ACCEPTED_INPUT_TYPES.join(",")}
+          accept={ACCEPTED_INPUT_ATTRIBUTE}
           className="hidden"
           onChange={(event) => {
             if (event.target.files) {
@@ -454,10 +474,40 @@ export default function ImageResizer() {
         </p>
       </div>
 
+      {rejectedFiles.length > 0 && (
+        <div
+          role="alert"
+          className="mt-4 rounded-2xl border border-red-400/40 bg-red-500/10 p-4 text-sm text-red-100"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="font-semibold">
+                {rejectedFiles.length} file{rejectedFiles.length === 1 ? " was" : "s were"} not added
+              </p>
+              <ul className="mt-2 space-y-1 text-red-100/90">
+                {rejectedFiles.map((file, index) => (
+                  <li key={`${file.name}-${index}`} className="break-words">
+                    <span className="font-medium">{file.name}:</span> {file.reason}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <button
+              type="button"
+              onClick={() => setRejectedFiles([])}
+              aria-label="Dismiss unsupported file message"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-red-500/15"
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Controls */}
       <div className="mt-6 flex min-h-[142px] flex-col gap-6 rounded-2xl border border-slate-200 p-5 dark:border-[#314969]">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex h-9 rounded-lg border border-slate-200 p-1 dark:border-[#314969]">
+          <div className="inline-flex min-h-11 rounded-lg border border-slate-200 p-1 dark:border-[#314969]">
             <button
               type="button"
               disabled={isResizing}
@@ -465,7 +515,7 @@ export default function ImageResizer() {
                 setMode("pixels");
                 setQueue((prev) => clearResizedResults(prev));
               }}
-              className={`h-7 rounded-md px-4 text-sm font-medium transition-colors ${
+              className={`min-h-9 rounded-md px-4 text-sm font-medium transition-colors ${
                 mode === "pixels"
                   ? "bg-brand-primary text-white"
                   : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#263956]"
@@ -480,7 +530,7 @@ export default function ImageResizer() {
                 setMode("percent");
                 setQueue((prev) => clearResizedResults(prev));
               }}
-              className={`h-7 rounded-md px-4 text-sm font-medium transition-colors ${
+              className={`min-h-9 rounded-md px-4 text-sm font-medium transition-colors ${
                 mode === "percent"
                   ? "bg-brand-primary text-white"
                   : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#263956]"
@@ -498,7 +548,7 @@ export default function ImageResizer() {
                 setLockAspect((prev) => !prev);
                 setQueue((prev) => clearResizedResults(prev));
               }}
-              className="ml-auto inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-600 dark:border-[#314969] dark:text-slate-300"
+              className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-600 dark:border-[#314969] dark:text-slate-300"
             >
               {lockAspect ? <Lock size={16} /> : <Unlock size={16} />}
               {lockAspect ? "Aspect ratio locked" : "Aspect ratio unlocked"}
@@ -520,7 +570,7 @@ export default function ImageResizer() {
                     event.target.value === "" ? "" : Number(event.target.value)
                   )
                 }
-                className="h-10 w-32 rounded-lg border border-slate-200 px-3 text-sm font-normal dark:border-[#314969] dark:bg-[#172642]"
+                className="h-11 w-32 rounded-lg border border-slate-200 px-3 text-sm font-normal dark:border-[#314969] dark:bg-[#172642]"
               />
             </label>
 
@@ -536,7 +586,7 @@ export default function ImageResizer() {
                   )
                 }
                 disabled={lockAspect || isResizing}
-                className="h-10 w-32 rounded-lg border border-slate-200 px-3 text-sm font-normal disabled:opacity-50 dark:border-[#314969] dark:bg-[#172642]"
+                className="h-11 w-32 rounded-lg border border-slate-200 px-3 text-sm font-normal disabled:opacity-50 dark:border-[#314969] dark:bg-[#172642]"
               />
             </label>
           </div>
@@ -571,7 +621,7 @@ export default function ImageResizer() {
             type="button"
             onClick={resizeAll}
             disabled={isResizing || isLoadingDimensions || resizableCount === 0}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {(isResizing || isLoadingDimensions) && (
               <Loader2 size={16} className="animate-spin" aria-hidden="true" />
@@ -580,14 +630,16 @@ export default function ImageResizer() {
               ? "Resizing..."
               : isLoadingDimensions
                 ? "Reading image dimensions..."
-                : `Resize ${resizableCount} image${resizableCount > 1 ? "s" : ""}`}
+                : resizableCount === 0
+                  ? "All images resized"
+                  : `Resize ${resizableCount} image${resizableCount > 1 ? "s" : ""}`}
           </button>
 
           <button
             type="button"
             onClick={downloadAllZip}
             disabled={doneCount === 0}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold disabled:opacity-40 dark:border-[#314969]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold disabled:opacity-40 dark:border-[#314969]"
           >
             <FolderArchive size={16} aria-hidden="true" />
             Download All (ZIP)
@@ -597,7 +649,7 @@ export default function ImageResizer() {
             type="button"
             onClick={clearAll}
             disabled={isResizing}
-            className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-red-500"
+            className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-red-500"
           >
             <Trash2 size={16} aria-hidden="true" />
             Clear all
@@ -613,6 +665,7 @@ export default function ImageResizer() {
               key={item.id}
               className="flex items-center gap-4 rounded-xl border border-slate-200 p-3 dark:border-[#314969]"
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.previewUrl}
                 alt=""
@@ -645,14 +698,20 @@ export default function ImageResizer() {
                     </>
                   )}
                 </div>
+                {item.status === "done" && item.formatChanged && (
+                  <p className="mt-1 text-xs leading-5 text-amber-300">
+                    Your browser could not encode the original format, so this
+                    file was saved as {item.resizedFormatLabel} instead.
+                  </p>
+                )}
                 {item.status === "error" && item.errorMessage && (
-                  <p role="alert" className="mt-1 text-xs leading-5 text-red-500">
+                  <p role="alert" className="mt-1 text-xs leading-5 text-red-400">
                     {item.errorMessage}
                   </p>
                 )}
               </div>
 
-              <div className="flex min-h-10 min-w-[72px] items-center justify-end gap-2">
+              <div className="flex min-h-11 min-w-[88px] items-center justify-end gap-1">
                 {item.status === "resizing" && (
                   <Loader2
                     size={18}
@@ -672,7 +731,7 @@ export default function ImageResizer() {
                       type="button"
                       onClick={() => downloadOne(item)}
                       aria-label={`Download ${item.file.name}`}
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-[#263956]"
+                      className="flex h-11 w-11 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-[#263956]"
                     >
                       <Download size={16} aria-hidden="true" />
                     </button>
@@ -682,7 +741,7 @@ export default function ImageResizer() {
                 {item.status === "error" && (
                   <span
                     title={item.errorMessage}
-                    className="flex h-9 w-9 items-center justify-center"
+                    className="flex h-11 w-11 items-center justify-center"
                   >
                     <AlertCircle
                       size={18}
@@ -697,7 +756,7 @@ export default function ImageResizer() {
                   onClick={() => removeItem(item.id)}
                   disabled={isResizing}
                   aria-label={`Remove ${item.file.name}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-[#263956]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 dark:hover:bg-[#263956]"
                 >
                   <X size={16} aria-hidden="true" />
                 </button>

@@ -88,7 +88,7 @@ export default function CookiePolicyPage() {
             that integrates with the IAB Transparency and Consent Framework.
             Any consent message and settings offered on this site will depend
             on the advertising services enabled and the regions served. See
-            Google's{" "}
+            Google’s{" "}
             <a
               href="https://support.google.com/adsense/answer/13554116"
               className="text-brand-primary hover:underline"
@@ -109,7 +109,7 @@ export default function CookiePolicyPage() {
             Most browsers let you block or delete cookies through their
             settings. Blocking cookies may affect features that rely on them.
             Browser controls do not necessarily provide the same choices as a
-            site's consent message. Third-party services may also provide their
+            site’s consent message. Third-party services may also provide their
             own privacy and advertising controls; review the relevant provider
             policies for details.
           </p>

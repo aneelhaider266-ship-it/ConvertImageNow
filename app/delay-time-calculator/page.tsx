@@ -11,11 +11,13 @@ export const metadata: Metadata = {
     url: "https://convertimagenow.com/delay-time-calculator",
     siteName: "ConvertImageNow",
     type: "website",
+    images: [{ url: "/delay-time-calculator.jpg", width: 1264, height: 848, alt: "Audio delay waveform with repeated echoes for BPM-synced timing" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Delay Time Calculator | ConvertImageNow",
     description: "Calculate tempo-synced audio delay times in milliseconds from BPM and note value.",
+    images: ["/delay-time-calculator.jpg"],
   },
 };
 

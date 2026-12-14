@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import ToolBreadcrumbs from "@/components/ToolBreadcrumbs";
 import ImageConverter from "@/components/ImageConverter";
 import {
@@ -25,12 +26,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "JPG to WebP Converter – Browser-Based",
     description:
       "Batch convert JPG images to WebP in your browser. Test the resulting images on your website to assess performance.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 
@@ -116,7 +119,7 @@ const SOFTWARE_SCHEMA = {
 
 export default function JpgToWebpPage() {
   return (
-    <main className="container-page relative overflow-hidden pb-24 pt-16 sm:pb-32 sm:pt-24">
+    <div className="container-page relative overflow-hidden pb-24 pt-16 sm:pb-32 sm:pt-24">
       <ToolBreadcrumbs label="JPG to WebP Converter" href="/jpg-to-webp" />
       {/* Background Decorators */}
       <div
@@ -412,6 +415,6 @@ export default function JpgToWebpPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

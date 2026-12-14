@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import ToolBreadcrumbs from "@/components/ToolBreadcrumbs";
 import Link from "next/link";
 import ImageConverter from "@/components/ImageConverter";
@@ -31,12 +32,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "AVIF to JPG Converter | ConvertImageNow",
     description:
       "Convert AVIF images to JPG privately in your browser with no signup or watermark.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 
@@ -169,7 +172,7 @@ const FAQ_SCHEMA = {
 
 export default function AvifToJpgPage() {
   return (
-    <main className="container-page relative overflow-hidden pb-24 pt-16 sm:pb-32 sm:pt-24">
+    <div className="container-page relative overflow-hidden pb-24 pt-16 sm:pb-32 sm:pt-24">
       <ToolBreadcrumbs label="AVIF to JPG Converter" href="/avif-to-jpg" />
       {/* Background Decorators */}
       <div
@@ -442,6 +445,6 @@ export default function AvifToJpgPage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

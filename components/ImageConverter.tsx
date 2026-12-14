@@ -15,10 +15,15 @@ import {
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import {
-  ACCEPTED_INPUT_TYPES,
-  compressionPercent,
+  ACCEPTED_INPUT_ATTRIBUTE,
   convertImage,
+  extensionForBlob,
   formatBytes,
+  formatLabelForBlob,
+  partitionSupportedImageFiles,
+  RejectedImageFile,
+  sizeChangeLabel,
+  uniqueZipName,
   OutputFormat,
 } from "@/lib/imageConversion";
 
@@ -30,6 +35,8 @@ type QueueItem = {
   convertedBlob?: Blob;
   convertedWidth?: number;
   convertedHeight?: number;
+  convertedFormatLabel?: string;
+  formatChanged?: boolean;
   errorMessage?: string;
 };
 
@@ -43,36 +50,6 @@ let idCounter = 0;
 
 const nextId = () => `img-${Date.now()}-${idCounter++}`;
 
-function extensionForBlob(blob: Blob): string {
-  switch (blob.type) {
-    case "image/jpeg":
-      return "jpg";
-    case "image/webp":
-      return "webp";
-    case "image/avif":
-      return "avif";
-    case "image/png":
-    default:
-      return "png";
-  }
-}
-
-function uniqueZipName(fileName: string, usedNames: Set<string>): string {
-  const dotIndex = fileName.lastIndexOf(".");
-  const baseName = dotIndex > 0 ? fileName.slice(0, dotIndex) : fileName;
-  const extension = dotIndex > 0 ? fileName.slice(dotIndex) : "";
-  let candidate = fileName;
-  let suffix = 2;
-
-  while (usedNames.has(candidate.toLowerCase())) {
-    candidate = `${baseName} (${suffix})${extension}`;
-    suffix += 1;
-  }
-
-  usedNames.add(candidate.toLowerCase());
-  return candidate;
-}
-
 function clearConvertedResults(items: QueueItem[]): QueueItem[] {
   return items.map((item) => ({
     ...item,
@@ -80,6 +57,8 @@ function clearConvertedResults(items: QueueItem[]): QueueItem[] {
     convertedBlob: undefined,
     convertedWidth: undefined,
     convertedHeight: undefined,
+    convertedFormatLabel: undefined,
+    formatChanged: undefined,
     errorMessage: undefined,
   }));
 }
@@ -96,23 +75,26 @@ export default function ImageConverter({
   const [quality, setQuality] = useState(80);
   const [isDragging, setIsDragging] = useState(false);
   const [isConverting, setIsConverting] = useState(false);
+  const [rejectedFiles, setRejectedFiles] = useState<RejectedImageFile[]>([]);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const previewUrlsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
+    const previewUrls = previewUrlsRef.current;
     return () => {
-      previewUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-      previewUrlsRef.current.clear();
+      previewUrls.forEach((url) => URL.revokeObjectURL(url));
+      previewUrls.clear();
     };
   }, []);
 
   const addFiles = useCallback((fileList: FileList | File[]) => {
-    const incoming = Array.from(fileList).filter((file) =>
-      ACCEPTED_INPUT_TYPES.includes(file.type)
+    const { accepted, rejected } = partitionSupportedImageFiles(
+      Array.from(fileList)
     );
+    setRejectedFiles(rejected);
 
-    const items: QueueItem[] = incoming.map((file) => {
+    const items: QueueItem[] = accepted.map((file) => {
       const previewUrl = URL.createObjectURL(file);
       previewUrlsRef.current.add(previewUrl);
       return { id: nextId(), file, previewUrl, status: "pending" };
@@ -151,10 +133,13 @@ export default function ImageConverter({
       });
       return [];
     });
+    setRejectedFiles([]);
   };
 
   const convertAll = async () => {
     setIsConverting(true);
+
+    const items = queue.filter((item) => item.status !== "done");
 
     setQueue((prev) =>
       prev.map((item) =>
@@ -163,11 +148,10 @@ export default function ImageConverter({
           : {
               ...item,
               status: "pending",
+              errorMessage: undefined,
             }
       )
     );
-
-    const items = [...queue];
 
     for (const item of items) {
       setQueue((prev) =>
@@ -182,7 +166,13 @@ export default function ImageConverter({
       );
 
       try {
-        const { blob, width, height } = await convertImage(
+        const {
+          blob,
+          width,
+          height,
+          actualFormatLabel,
+          formatChanged,
+        } = await convertImage(
           item.file,
           format,
           quality
@@ -197,6 +187,9 @@ export default function ImageConverter({
                   convertedBlob: blob,
                   convertedWidth: width,
                   convertedHeight: height,
+                  convertedFormatLabel: actualFormatLabel,
+                  formatChanged,
+                  errorMessage: undefined,
                 }
               : queueItem
           )
@@ -225,7 +218,8 @@ export default function ImageConverter({
   const downloadOne = (item: QueueItem) => {
     if (!item.convertedBlob) return;
 
-    const baseName = item.file.name.replace(/\.[^/.]+$/, "");
+    const baseName =
+      item.file.name.replace(/\.[^/.]+$/, "") || "converted-image";
 
     saveAs(item.convertedBlob, `${baseName}.${extensionForBlob(item.convertedBlob)}`);
   };
@@ -242,7 +236,8 @@ export default function ImageConverter({
     const usedNames = new Set<string>();
 
     doneItems.forEach((item) => {
-      const baseName = item.file.name.replace(/\.[^/.]+$/, "");
+      const baseName =
+        item.file.name.replace(/\.[^/.]+$/, "") || "converted-image";
       const fileName = uniqueZipName(
         `${baseName}.${extensionForBlob(item.convertedBlob as Blob)}`,
         usedNames
@@ -259,6 +254,7 @@ export default function ImageConverter({
   };
 
   const doneCount = queue.filter((item) => item.status === "done").length;
+  const pendingCount = queue.filter((item) => item.status !== "done").length;
   const hasQueue = queue.length > 0;
 
   return (
@@ -292,7 +288,7 @@ export default function ImageConverter({
           name="image-upload"
           type="file"
           multiple
-          accept={ACCEPTED_INPUT_TYPES.join(",")}
+          accept={ACCEPTED_INPUT_ATTRIBUTE}
           className="hidden"
           onChange={(event) => {
             if (event.target.files) {
@@ -321,12 +317,42 @@ export default function ImageConverter({
         </p>
       </div>
 
+      {rejectedFiles.length > 0 && (
+        <div
+          role="alert"
+          className="mt-4 rounded-2xl border border-red-400/40 bg-red-500/10 p-4 text-sm text-red-100"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="font-semibold">
+                {rejectedFiles.length} file{rejectedFiles.length === 1 ? " was" : "s were"} not added
+              </p>
+              <ul className="mt-2 space-y-1 text-red-100/90">
+                {rejectedFiles.map((file, index) => (
+                  <li key={`${file.name}-${index}`} className="break-words">
+                    <span className="font-medium">{file.name}:</span> {file.reason}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <button
+              type="button"
+              onClick={() => setRejectedFiles([])}
+              aria-label="Dismiss unsupported file message"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-red-500/15"
+            >
+              <X size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Controls */}
       <div className="mt-6 flex min-h-[142px] flex-col gap-6 rounded-2xl border border-slate-200 p-5 dark:border-[#314969] sm:min-h-[98px] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="mb-2 text-sm font-semibold">Convert to</p>
 
-          <div className="inline-flex h-9 rounded-lg border border-slate-200 p-1 dark:border-[#314969]">
+          <div className="inline-flex min-h-11 rounded-lg border border-slate-200 p-1 dark:border-[#314969]">
             {FORMATS.map((item) => (
               <button
                 key={item.value}
@@ -338,7 +364,7 @@ export default function ImageConverter({
                     setQueue((prev) => clearConvertedResults(prev));
                   }
                 }}
-                className={`h-7 rounded-md px-4 text-sm font-medium transition-colors ${
+                className={`min-h-9 rounded-md px-4 text-sm font-medium transition-colors ${
                   format === item.value
                     ? "bg-brand-primary text-white"
                     : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#263956]"
@@ -379,8 +405,8 @@ export default function ImageConverter({
           <button
             type="button"
             onClick={convertAll}
-            disabled={isConverting}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            disabled={isConverting || pendingCount === 0}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-60"
           >
             {isConverting && (
               <Loader2
@@ -392,16 +418,18 @@ export default function ImageConverter({
 
             {isConverting
               ? "Converting..."
-              : `Convert ${queue.length} image${
-                  queue.length > 1 ? "s" : ""
-                }`}
+              : pendingCount === 0
+                ? "All images converted"
+                : `Convert ${pendingCount} image${
+                    pendingCount > 1 ? "s" : ""
+                  }`}
           </button>
 
           <button
             type="button"
             onClick={downloadAllZip}
             disabled={doneCount === 0}
-            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-40 dark:border-[#314969] dark:text-slate-200 dark:hover:bg-[#263956]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 disabled:opacity-40 dark:border-[#314969] dark:text-slate-200 dark:hover:bg-[#263956]"
           >
             <FolderArchive size={16} aria-hidden="true" />
             Download All (ZIP)
@@ -411,7 +439,7 @@ export default function ImageConverter({
             type="button"
             onClick={clearAll}
             disabled={isConverting}
-            className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-red-600 dark:text-slate-300"
+            className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-slate-500 hover:text-red-600 dark:text-slate-300"
           >
             <Trash2 size={16} aria-hidden="true" />
             Clear all
@@ -450,18 +478,38 @@ export default function ImageConverter({
                       </span>
 
                       <span className="rounded-full bg-brand-accent/10 px-2 py-0.5 font-medium text-brand-accent">
-                        {compressionPercent(
+                        {sizeChangeLabel(
                           item.file.size,
                           item.convertedBlob.size
                         )}
-                        % smaller
                       </span>
+
+                      {item.convertedWidth && item.convertedHeight && (
+                        <span>
+                          {item.convertedWidth}×{item.convertedHeight} ·{" "}
+                          {item.convertedFormatLabel ??
+                            formatLabelForBlob(item.convertedBlob)}
+                        </span>
+                      )}
                     </>
                   )}
                 </div>
+
+                {item.status === "done" && item.formatChanged && (
+                  <p className="mt-1 text-xs leading-5 text-amber-300">
+                    Your browser could not encode the selected format, so this
+                    file was saved as {item.convertedFormatLabel} instead.
+                  </p>
+                )}
+
+                {item.status === "error" && item.errorMessage && (
+                  <p role="alert" className="mt-1 text-xs leading-5 text-red-400">
+                    {item.errorMessage}
+                  </p>
+                )}
               </div>
 
-              <div className="flex min-h-10 min-w-[72px] items-center justify-end gap-2">
+              <div className="flex min-h-11 min-w-[88px] items-center justify-end gap-1">
                 {item.status === "converting" && (
                   <Loader2
                     size={18}
@@ -482,7 +530,7 @@ export default function ImageConverter({
                       type="button"
                       onClick={() => downloadOne(item)}
                       aria-label={`Download ${item.file.name}`}
-                      className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-brand-primary dark:hover:bg-[#263956]"
+                      className="flex h-11 w-11 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-brand-primary dark:hover:bg-[#263956]"
                     >
                       <Download size={16} aria-hidden="true" />
                     </button>
@@ -492,7 +540,7 @@ export default function ImageConverter({
                 {item.status === "error" && (
                   <span
                     title={item.errorMessage}
-                    className="flex h-9 w-9 items-center justify-center"
+                    className="flex h-11 w-11 items-center justify-center"
                   >
                     <AlertCircle
                       size={18}
@@ -507,7 +555,7 @@ export default function ImageConverter({
                   onClick={() => removeItem(item.id)}
                   disabled={isConverting}
                   aria-label={`Remove ${item.file.name}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-red-500 dark:hover:bg-[#263956]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-red-500 dark:hover:bg-[#263956]"
                 >
                   <X size={16} aria-hidden="true" />
                 </button>

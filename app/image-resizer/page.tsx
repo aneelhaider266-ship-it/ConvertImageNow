@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import Link from "next/link";
 import ImageResizer from "@/components/ImageResizer";
 import {
@@ -42,12 +43,14 @@ export const metadata: Metadata = {
     url: PAGE_URL,
     siteName: "ConvertImageNow",
     type: "website",
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Free Online Image Resizer – Change Image Dimensions",
     description:
       "Change image width, height, or scale percentage in your browser. Resizing can affect sharpness, especially when enlarging small images.",
+    images: [DEFAULT_TWITTER_IMAGE],
   },
 };
 
@@ -266,7 +269,7 @@ export default function ImageResizerPage() {
         <div className="absolute left-1/2 top-0 h-[480px] w-[1000px] -translate-x-1/2 bg-gradient-to-b from-indigo-100/70 via-sky-50/30 to-transparent blur-3xl dark:from-indigo-950/20 dark:via-[#172642]/10 dark:to-transparent" />
       </div>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
@@ -665,7 +668,7 @@ export default function ImageResizerPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
