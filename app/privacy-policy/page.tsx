@@ -38,9 +38,10 @@ export default function PrivacyPolicyPage() {
             and browser information, and engagement so we can understand how
             the site is used and improve it. Google Analytics may use cookies
             or similar technologies to distinguish visits and measure usage. If you
-            contact us through our Contact page, we collect the name, email
-            address, and message you choose to provide, solely to respond to
-            your inquiry.
+            use our Contact page, it opens a draft in your own email app —
+            nothing is sent to or stored on our server. If you choose to
+            send that email, we receive the name, email address, and message
+            you provide, solely to respond to your inquiry.
           </p>
         </section>
 
