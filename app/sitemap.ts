@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/avif-to-jpg`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/jpg-to-png`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/jpg-to-webp`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/webp-to-jpg`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/webp-to-png`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/image-compressor`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/image-resizer`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/knitting-gauge-calculator`, changeFrequency: "monthly", priority: 0.85 },

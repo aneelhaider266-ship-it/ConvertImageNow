@@ -276,6 +276,8 @@ export default function ConverterPage() {
             { href: "/png-to-jpg", label: "PNG to JPG converter" },
             { href: "/jpg-to-png", label: "JPG to PNG converter" },
             { href: "/jpg-to-webp", label: "JPG to WebP converter" },
+            { href: "/webp-to-jpg", label: "WebP to JPG converter" },
+            { href: "/webp-to-png", label: "WebP to PNG converter" },
             { href: "/avif-to-jpg", label: "AVIF to JPG converter" },
             { href: "/image-compressor", label: "Image compressor" },
             { href: "/image-resizer", label: "Image resizer" },

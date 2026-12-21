@@ -85,16 +85,6 @@ const nextConfig = {
         destination: '/converter',
         permanent: true,
       },
-      {
-        source: '/webp-to-jpg',
-        destination: '/converter',
-        permanent: true,
-      },
-      {
-        source: '/webp-to-png',
-        destination: '/converter',
-        permanent: true,
-      },
       // 2. Retain the indexed legacy story URL and send visitors to the relevant About page.
       {
         source: '/blog/why-i-built-convertimagenow',

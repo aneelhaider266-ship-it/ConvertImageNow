@@ -10,6 +10,8 @@ ConvertImageNow provides JPG, PNG, WebP, and AVIF image input where browser deco
 - [PNG to JPG](https://convertimagenow.com/png-to-jpg): Convert supported PNG images to JPG.
 - [JPG to PNG](https://convertimagenow.com/jpg-to-png): Convert supported JPG images to PNG.
 - [JPG to WebP](https://convertimagenow.com/jpg-to-webp): Convert supported JPG images to WebP.
+- [WebP to JPG](https://convertimagenow.com/webp-to-jpg): Convert WebP images to JPG; transparency is flattened onto a white background.
+- [WebP to PNG](https://convertimagenow.com/webp-to-png): Convert WebP images to PNG, preserving transparency.
 - [AVIF to JPG](https://convertimagenow.com/avif-to-jpg): Convert AVIF images when the browser can decode them.
 - [Image Compressor](https://convertimagenow.com/image-compressor): Adjust lossy output quality.
 - [Image Resizer](https://convertimagenow.com/image-resizer): Resize by pixels or percentage.

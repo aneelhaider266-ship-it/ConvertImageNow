@@ -9,6 +9,8 @@ const COLUMNS = [
       { href: "/png-to-jpg", label: "PNG to JPG" },
       { href: "/jpg-to-png", label: "JPG to PNG" },
       { href: "/jpg-to-webp", label: "JPG to WebP" },
+      { href: "/webp-to-jpg", label: "WebP to JPG" },
+      { href: "/webp-to-png", label: "WebP to PNG" },
       { href: "/avif-to-jpg", label: "AVIF to JPG" },
       { href: "/image-compressor", label: "Image Compressor" },
       { href: "/image-resizer", label: "Image Resizer" },

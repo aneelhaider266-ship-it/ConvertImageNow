@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/metadata";
 import ToolBreadcrumbs from "@/components/ToolBreadcrumbs";
 import ImageConverter from "@/components/ImageConverter";
@@ -423,6 +424,30 @@ export default function JpgToWebpPage() {
             ))}
           </div>
         </div>
+
+        <nav aria-label="Related image tools" className="mt-16">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Related image tools
+          </h2>
+          <div className="mt-5 flex flex-wrap gap-3">
+            {[
+              { href: "/webp-to-jpg", label: "WebP to JPG converter" },
+              { href: "/webp-to-png", label: "WebP to PNG converter" },
+              { href: "/png-to-jpg", label: "PNG to JPG converter" },
+              { href: "/converter", label: "Universal image converter" },
+              { href: "/image-compressor", label: "Image compressor" },
+              { href: "/image-resizer", label: "Image resizer" },
+            ].map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-brand-primary hover:text-brand-primary dark:border-slate-700 dark:text-slate-300"
+              >
+                {tool.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
       </section>
     </div>
   );
