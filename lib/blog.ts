@@ -155,7 +155,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Learn how to convert JPG images to WebP, choose the right quality settings, compare file sizes, and prepare your images for faster, lighter websites.",
     date: "2026-04-06",
-    updatedDate: "2026-09-01",
+    updatedDate: "2026-12-21",
     canonical:
       "https://convertimagenow.com/blog/jpg-to-webp-guide",
     keywords: [
@@ -166,7 +166,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     author: "ConvertImageNow",
     content: [
-      "WebP can be a practical format for website images because it supports efficient lossy and lossless compression. Converting JPG images to WebP may reduce file size while preserving good visual quality.",
+      "WebP can be a practical format for website images because it supports efficient lossy and lossless compression. Converting JPG images to WebP may reduce file size while preserving good visual quality. This guide focuses on the conversion steps and settings; if you are still deciding whether WebP is right for your site, read the [JPG vs WebP comparison](/blog/jpg-vs-webp) first.",
 
       "## Why Convert JPG to WebP?",
 
@@ -224,13 +224,17 @@ export const BLOG_POSTS: BlogPost[] = [
       "- **The image looks soft:** Raise the quality setting or use a different source. Fine text and sharp UI edges may need PNG or lossless WebP instead.",
       "- **A website still shows the JPG:** Check cached HTML, CDN caches, CSS references, and the image URL actually requested by the browser.",
       "- **An older app cannot open WebP:** Keep a JPG copy for workflows that do not support the format.",
-      "## Frequently asked questions",
+      "## Frequently Asked Questions (FAQ)",
       "### Does converting JPG to WebP always reduce file size?",
-      "No. WebP can be smaller for many images, but the result depends on the source, encoder, dimensions, and quality settings. Compare the actual exported files.",
+      "No. WebP can be smaller for many images, but the result depends on the source, encoder, dimensions, and quality settings. Compare the actual exported files. If the WebP version is not smaller, try a slightly lower quality setting or keep the JPG for that particular image.",
       "### Will converting JPG to WebP improve Core Web Vitals?",
-      "It may reduce image transfer size, but page performance also depends on image dimensions, loading priority, caching, layout stability, server response, and other page resources. Measure the page after replacing images.",
+      "It may reduce image transfer size, but page performance also depends on image dimensions, loading priority, caching, layout stability, server response, and other page resources. Measure the page after replacing images. Checking the largest images first usually shows whether format conversion is the improvement your page actually needs.",
       "### Should I delete the original JPG after conversion?",
-      "Keep the original until the WebP file has been checked and all website references have been updated. Retaining a source copy also makes future exports easier."
+      "Keep the original until the WebP file has been checked and all website references have been updated. Retaining a source copy also makes future exports easier. You may need the JPG again for a marketplace, an email attachment, or software that does not accept WebP.",
+      "### What quality setting should I start with for JPG to WebP?",
+      "A setting around 75–85 is a sensible starting point for most website photographs, but it is not a universal optimum. Convert one representative image first, view it at the size it will appear on the page, and compare both file size and detail before converting a whole folder with the same setting.",
+      "### Can I convert a WebP file back to JPG later?",
+      "Yes. Open the WebP file in the [Universal Converter](/converter) and choose JPG as the output format. Converting back cannot restore detail that lossy WebP compression already discarded, so keep your original JPG files as masters rather than treating the WebP copies as your only archive."
     ],
   },
 
@@ -357,6 +361,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Learn how to optimize images for search engines with alt text, file names, compression, dimensions, captions, and responsive image delivery.",
     date: "2026-02-14",
+    updatedDate: "2026-12-21",
     canonical: "https://convertimagenow.com/blog/image-seo-guide",
     keywords: [
       "image SEO",
@@ -424,13 +429,17 @@ export const BLOG_POSTS: BlogPost[] = [
       "- The chosen format balances quality, transparency, and compatibility.",
       "- Below-the-fold images can load lazily; the main hero image is not unnecessarily delayed.",
       "- The image is relevant to the surrounding page and has a useful caption when needed.",
-      "## Frequently asked questions",
+      "## Frequently Asked Questions (FAQ)",
       "### Does alt text directly improve rankings?",
-      "Alt text helps search engines understand image content and makes images accessible to people using screen readers. Write it primarily to describe the image accurately; it is not a place to repeat keywords.",
+      "Alt text helps search engines understand image content and makes images accessible to people using screen readers. Write it primarily to describe the image accurately; it is not a place to repeat keywords. Good alt text also helps when an image fails to load, because browsers can show the description in its place.",
       "### Should every image be lazy-loaded?",
-      "No. Lazy loading is useful for images below the initial viewport. The main hero image or another image needed immediately should generally load promptly.",
+      "No. Lazy loading is useful for images below the initial viewport. The main hero image or another image needed immediately should generally load promptly. Delaying it can push back the moment visitors see the main content, even if the rest of the page loads quickly.",
       "### Which image format is best for SEO?",
-      "There is no single best format for every image. Choose a format that provides suitable quality, file size, transparency, and compatibility, then make sure the page delivers it at appropriate dimensions."
+      "There is no single best format for every image. Choose a format that provides suitable quality, file size, transparency, and compatibility, then make sure the page delivers it at appropriate dimensions. Oversized dimensions waste bandwidth in any format, so resizing to the displayed size matters as much as format choice.",
+      "### How large should website images be in kilobytes?",
+      "There is no universal kilobyte target that fits every image. A small icon should be far lighter than a full-width hero photograph. Export at the dimensions the page actually displays, choose a sensible quality setting, and compare the resulting file size and appearance rather than chasing one fixed number for all images.",
+      "### Do I need a caption under every image?",
+      "No. Captions help most when an image needs explanation, such as a chart, diagram, or photograph whose context is not obvious. Decorative images and pictures already explained by nearby text usually do not need captions, and repeating the alt text as a caption adds little for readers or search engines."
     ],
   },
 {
@@ -439,7 +448,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "What is AVIF, how does it compare to JPG and WebP, and when should you use it? Learn about format support, image quality, and browser-based conversion options.",
     date: "2026-03-01",
-    updatedDate: "2026-11-17",
+    updatedDate: "2026-12-21",
     // Canonical matches the site metadata base.
     canonical: "https://convertimagenow.com/blog/what-is-avif",
     keywords: [
@@ -484,16 +493,48 @@ export const BLOG_POSTS: BlogPost[] = [
 
       "For websites serving older browsers or devices, consider the HTML `<picture>` element with an appropriate fallback format. You can convert supported source files using our [Free Online Image Converter](https://convertimagenow.com/converter).",
 
+      "## How AVIF Compression Works",
+
+      "AVIF stores a still image using the intra-frame coding tools of AV1, the open video codec developed by the Alliance for Open Media. Those tools were designed to describe a picture with far fewer bytes than older codecs: the image is divided into blocks, similar areas are predicted from neighbouring pixels, and the remaining differences are stored efficiently. In practice, this often lets AVIF keep smooth gradients and fine detail at file sizes where JPG starts to show blocky artefacts, although the advantage varies with the image and the encoder settings used.",
+
+      "AVIF supports both lossy and lossless compression. Lossy AVIF is the usual choice for photographs on websites, where a quality setting trades file size against visible detail. Lossless AVIF preserves every pixel exactly and suits graphics or screenshots, though files are larger. Encoding AVIF typically takes longer than encoding JPG or WebP because the encoder searches through more options; decoding in a modern browser is fast enough for normal web use.",
+
+      "## HDR, Wide Colour, and Bit Depth",
+
+      "Beyond small files, AVIF was designed for modern displays. It supports 10-bit and 12-bit colour depth, wide colour gamuts, and high dynamic range (HDR) information, where the source image, encoder, browser, and screen all support them. JPG is limited to 8-bit colour and the standard sRGB gamut in typical use, which can cause visible banding in smooth skies or gradients. For most everyday website photos these extras are not decisive, but they make AVIF a strong format for photography sites and HDR content pipelines.",
+
+      "## When to Use AVIF",
+
+      "- **Website photographs** where you control delivery and can provide a WebP or JPG fallback for older browsers.",
+      "- **Large image libraries** where typical savings over JPG add up to meaningful bandwidth and storage reductions.",
+      "- **HDR or wide-colour photography** that needs more than 8-bit sRGB to display as intended.",
+      "- **Transparent graphics** that should stay small, since AVIF supports alpha transparency alongside efficient compression.",
+
+      "## When to Avoid AVIF",
+
+      "- **Email attachments and documents**, where recipients may use software that cannot open AVIF; JPG or PNG is safer.",
+      "- **Upload forms and marketplaces** that specify JPG or PNG and reject other formats outright.",
+      "- **Fast-turnaround workflows** where slow encoding of many large images would hold up publishing.",
+      "- **Master archives**, where keeping the camera original or a lossless copy is wiser than a delivery-optimised AVIF file.",
+
+      "## Converting AVIF Files",
+
+      "If someone sends you an AVIF image that your usual viewer cannot open, convert it to JPG with the [AVIF to JPG converter](/avif-to-jpg), provided your browser can decode the file; conversion runs locally rather than on a server. The [Universal Converter](/converter) also accepts AVIF input and exports JPG, PNG, or WebP. Note the direction: ConvertImageNow reads AVIF but does not export it, so for creating AVIF files you would use a dedicated encoder or your image editor. To compare the other modern option, read [What Is WebP?](/blog/what-is-webp), and for publishing advice see the [Image SEO Guide](/blog/image-seo-guide).",
+
       "## Frequently Asked Questions (FAQ)",
 
       "### Why will an AVIF file not open on my computer or phone?",
       "The app or operating-system version you are using may not support AVIF decoding. Try a current browser or image viewer that supports AVIF, update the relevant software, or convert the file to JPG for broader compatibility. Keep the original AVIF in case you need it later.",
 
       "### Why can AVIF encoding take longer than JPG or WebP?",
-      "AVIF encoding can require more processing time than JPG or WebP, depending on the encoder, speed setting, image dimensions, and device. A slower encode does not guarantee a smaller file, so compare both output size and visual quality.",
+      "AVIF encoding can require more processing time than JPG or WebP, depending on the encoder, speed setting, image dimensions, and device. A slower encode does not guarantee a smaller file, so compare both output size and visual quality. Batch-encoding a large library to AVIF can take noticeably longer than WebP, so plan publishing time accordingly.",
 
       "### How can I convert AVIF images to JPG for free?",
-      "You can select an AVIF file in our [AVIF to JPG tool](https://convertimagenow.com/avif-to-jpg) if your browser supports decoding that file. Conversion uses browser image decoding and Canvas APIs; selected image data is processed locally rather than sent to a conversion server."
+      "You can select an AVIF file in our [AVIF to JPG tool](https://convertimagenow.com/avif-to-jpg) if your browser supports decoding that file. Conversion uses browser image decoding and Canvas APIs; selected image data is processed locally rather than sent to a conversion server.",
+      "### Is AVIF lossless or lossy?",
+      "AVIF supports both. Lossy AVIF discards some data, controlled by a quality setting, and is the usual choice for website photographs. Lossless AVIF preserves every pixel exactly, which suits graphics and screenshots but produces larger files. Choose based on whether the image is a photograph or exact-pixel artwork.",
+      "### Can I convert JPG images to AVIF with ConvertImageNow?",
+      "Not currently. ConvertImageNow accepts AVIF as an input where your browser can decode it and exports JPG, PNG, or WebP, but it does not encode AVIF files. To create AVIF images, use a dedicated encoder or an image editor with AVIF export, then test the results with a fallback format."
     ],
   },
   {
@@ -501,7 +542,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Best Image Format for Websites: Choose by Image Type",
     excerpt: "Choose an image format for photos, screenshots, logos, and transparent graphics. Practical website recommendations based on image type and compatibility.",
     date: "2026-01-12",
-    updatedDate: "2026-11-17",
+    updatedDate: "2026-12-21",
     canonical: "https://convertimagenow.com/blog/best-image-formats-explained",
     keywords: [
       "best image format for web pages",
@@ -513,7 +554,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "ConvertImageNow Team",
     image: "/best-image-format-guide.svg",
     content: [
-      "There is no single best image format for every website image. The right choice depends on what the image shows, whether it needs transparency, how much detail must be preserved, and where the file will be used. Use this guide to choose a format by image type; for a technical side-by-side breakdown, see our [JPG, PNG, WebP, and AVIF comparison](/blog/best-image-formats-compared).",
+      "This beginner-friendly decision guide helps you pick a format by the job the image has to do. There is no single best image format for every website image. The right choice depends on what the image shows, whether it needs transparency, how much detail must be preserved, and where the file will be used. Use this guide to choose a format by image type; for a technical side-by-side breakdown, see our [JPG, PNG, WebP, and AVIF comparison](/blog/best-image-formats-compared).",
       "## Quick answer: choose by image type",
       "| Image type | Good starting format | Why |\n|---|---|---|\n| Photographs on modern websites | WebP; test AVIF | Good compression with modern browser support; compare actual output |\n| Screenshots and text-heavy graphics | PNG or lossless WebP | Keeps small text and sharp edges clear |\n| Logos and icons | SVG | Vector artwork scales without pixelation |\n| Transparent graphics | PNG, WebP, or AVIF | These formats support transparency; JPEG does not |\n| Photos sent to people or older apps | JPEG | Very broad compatibility |\n| Long animation | Video | Usually more efficient than an animated image |",
       "## Best photo format for web pages",
@@ -543,17 +584,17 @@ export const BLOG_POSTS: BlogPost[] = [
       "4. Compare visual quality and actual file sizes; quality settings are not directly comparable between encoders.",
       "5. Test the file in the browsers, apps, or publishing system your audience uses.",
       "For a detailed feature table covering compression, transparency, animation, and compatibility, read our [image format comparison guide](/blog/best-image-formats-compared). You can also prepare files with the [online image compressor](/image-compressor), [image resizer](/image-resizer), or [free online image converter](/converter).",
-      "## Frequently asked questions",
+      "## Frequently Asked Questions (FAQ)",
       "### What is the best image format for web pages?",
-      "WebP is a practical starting point for many website photos and graphics. AVIF may produce smaller files for some images. Use PNG or lossless WebP for screenshots and sharp graphics, SVG for vector logos, and a fallback where older software support matters.",
+      "WebP is a practical starting point for many website photos and graphics. AVIF may produce smaller files for some images. Use PNG or lossless WebP for screenshots and sharp graphics, SVG for vector logos, and a fallback where older software support matters. Whatever you choose, export at the dimensions the page displays and compare the actual file sizes before publishing.",
       "### What is the best photo format for the web?",
-      "WebP is a strong default for many modern websites. AVIF is worth testing when you can provide a fallback. JPEG remains useful when broad compatibility is more important than the smallest file.",
+      "WebP is a strong default for many modern websites. AVIF is worth testing when you can provide a fallback. JPEG remains useful when broad compatibility is more important than the smallest file. Many sites serve WebP to modern browsers and keep JPEG as the fallback for older apps and devices.",
       "### Should I use PNG or JPG for photos?",
-      "JPEG is usually more practical for photographs because it uses lossy compression and can create smaller files. PNG is better when you need lossless detail or transparency.",
+      "JPEG is usually more practical for photographs because it uses lossy compression and can create smaller files. PNG is better when you need lossless detail or transparency. For a detailed photograph, PNG files are often several times larger, so compare both exports before deciding.",
       "### Is WebP or AVIF better for a website?",
-      "Neither wins for every image. Compare the actual file size and visual quality from your encoder, and check browser or application support. Use a fallback if needed.",
+      "Neither wins for every image. Compare the actual file size and visual quality from your encoder, and check browser or application support. Use a fallback if needed. Encoding speed also differs: AVIF can take longer to create, which matters when processing a large image library.",
       "### What image format is best for a logo?",
-      "SVG is usually best when the logo is available as vector artwork. PNG or lossless WebP is suitable when you need a raster export."
+      "SVG is usually best when the logo is available as vector artwork. PNG or lossless WebP is suitable when you need a raster export. Export the raster version at the largest size it will be displayed, so it stays sharp on high-density screens."
     ],
   },
   {
@@ -561,7 +602,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "JPG vs PNG vs WebP vs AVIF: Technical Comparison",
     excerpt: "Compare JPG, PNG, WebP, and AVIF by compression, transparency, animation, browser support, and technical trade-offs using the same source image.",
     date: "2026-02-28",
-    updatedDate: "2026-11-17",
+    updatedDate: "2026-12-21",
     canonical: "https://convertimagenow.com/blog/best-image-formats-compared",
     keywords: [
       "image format comparison",
@@ -573,7 +614,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: "ConvertImageNow Team",
     image: "/image-format-technical-comparison.svg",
     content: [
-      "JPG, PNG, WebP, and AVIF solve different image-delivery problems. This comparison focuses on the technical trade-offs: compression, transparency, animation, and compatibility. If you want a recommendation based on whether the image is a photo, screenshot, logo, or graphic, start with our [best image format for web guide](/blog/best-image-formats-explained).",
+      "JPG, PNG, WebP, and AVIF solve different image-delivery problems. This technical comparison focuses on the measurable trade-offs: compression, transparency, animation, and compatibility. If you want a recommendation based on whether the image is a photo, screenshot, logo, or graphic, start with our [best image format for web guide](/blog/best-image-formats-explained).",
       "## Image format comparison at a glance",
       "| Format | Compression | Transparency | Animation | Main strength |\n|---|---|---|---|---|\n| JPG / JPEG | Lossy | No | No | Broad compatibility and practical photo compression |\n| PNG | Lossless | Yes | APNG variant | Exact pixels, sharp graphics, and transparency |\n| WebP | Lossy or lossless | Yes | Yes | Flexible web delivery and broad modern-browser support |\n| AVIF | Lossy or lossless | Yes | Yes | Efficient compression for many images; fallback may be needed |\n| SVG | Vector | Yes | Possible with SVG animation | Scalable logos, icons, and diagrams |",
       "## JPG vs PNG",
@@ -599,17 +640,17 @@ export const BLOG_POSTS: BlogPost[] = [
       "4. Compare file sizes and inspect text, edges, gradients, and transparency.",
       "5. Test the files in the browsers and applications that matter to your audience.",
       "For practical recommendations by image type, see the [best image format for web guide](/blog/best-image-formats-explained). For official format details, read [MDN's image format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types) and [web.dev's format recommendations](https://web.dev/articles/choose-the-right-image-format).",
-      "## Frequently asked questions",
+      "## Frequently Asked Questions (FAQ)",
       "### Is WebP better than JPG?",
-      "WebP often provides better compression and supports transparency, while JPG has broader compatibility with older apps and devices. Compare the actual output for your image.",
+      "WebP often provides better compression and supports transparency, while JPG has broader compatibility with older apps and devices. Compare the actual output for your image. WebP also adds transparency and animation options that JPG cannot offer, which can settle the choice for graphics.",
       "### Is AVIF better than WebP?",
-      "AVIF can compress more efficiently for some images, but it may take longer to encode and may need a fallback. The best result depends on the source and encoder settings.",
+      "AVIF can compress more efficiently for some images, but it may take longer to encode and may need a fallback. The best result depends on the source and encoder settings. WebP remains the simpler default for many sites, with AVIF added where its savings justify a fallback.",
       "### Does PNG have better quality than JPG?",
-      "PNG is lossless, while JPG is lossy. PNG preserves pixel data, but that does not make it the best choice for every photograph; file size and use case matter.",
+      "PNG is lossless, while JPG is lossy. PNG preserves pixel data, but that does not make it the best choice for every photograph; file size and use case matter. A photograph saved as PNG can be several times larger than a JPG that looks identical at normal sizes.",
       "### Which image formats support transparency?",
-      "PNG, WebP, AVIF, and SVG support transparency. JPG does not.",
+      "PNG, WebP, AVIF, and SVG support transparency. JPG does not. If a transparent image is converted to JPG, the see-through areas are flattened onto a solid background, usually white, so check the result before publishing it on a coloured page.",
       "### Which image format should I use for a website?",
-      "WebP is a practical starting point for many modern website images. AVIF is worth testing, PNG suits sharp graphics, SVG suits vector artwork, and JPEG is useful as a compatibility fallback."
+      "WebP is a practical starting point for many modern website images. AVIF is worth testing, PNG suits sharp graphics, SVG suits vector artwork, and JPEG is useful as a compatibility fallback. Screenshots and diagrams are the main exception, where PNG or lossless WebP keeps text and edges crisp."
     ],
   },
   {
@@ -618,6 +659,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Learn how to convert multiple images at once using free online batch conversion tools, saving time with no software install or signup required.",
     date: "2026-06-10",
+    updatedDate: "2026-12-21",
     canonical: "https://convertimagenow.com/blog/batch-convert-images",
     keywords: [
       "batch convert images",
@@ -673,13 +715,17 @@ export const BLOG_POSTS: BlogPost[] = [
       "A file may be damaged, use an unsupported encoding, or be too large for the available browser memory. AVIF decoding also depends on browser support. Try opening the file in a current browser, converting it separately, or reducing the number of files in the queue. Keep the original unchanged until you have checked the exported copy.",
       "## Does batch conversion change image quality?",
       "Changing formats can change image data. JPG and lossy WebP use lossy compression, while PNG output is lossless. The selected quality setting affects JPG and WebP output; it does not restore detail already lost in the source image. Inspect important images at their intended display size before publishing.",
-      "## Frequently asked questions",
+      "## Frequently Asked Questions (FAQ)",
       "### Can I convert 100 images at once?",
-      "The site does not promise a fixed maximum batch count. Browser memory, file dimensions, file formats, and device performance affect how many files can be processed comfortably. If the browser slows down, split the folder into smaller batches.",
+      "The site does not promise a fixed maximum batch count. Browser memory, file dimensions, file formats, and device performance affect how many files can be processed comfortably. If the browser slows down, split the folder into smaller batches. Smaller batches also make it easier to spot-check quality and identify any single file that fails to convert.",
       "### Can I download all converted images together?",
-      "Yes. After files finish converting, use the ZIP download option for the completed results. Check the archive before deleting your original files.",
+      "Yes. After files finish converting, use the ZIP download option for the completed results. Check the archive before deleting your original files. Keeping the originals until the converted copies are verified protects you if a setting needs to be changed.",
       "### Are my files uploaded during batch conversion?",
-      "The conversion workflow processes selected image data locally in your browser. General site requests and any analytics or cookies are described in the Privacy Policy."
+      "The conversion workflow processes selected image data locally in your browser. General site requests and any analytics or cookies are described in the Privacy Policy. That local processing is why batch size depends on your device and browser memory rather than a server queue.",
+      "### Can I mix JPG, PNG, and WebP files in one batch?",
+      "Yes. You can queue supported JPG, PNG, WebP, and browser-decodable AVIF files together and convert them to one chosen output format. If different images need different outputs — photographs to WebP, logos to PNG, for example — run them as separate batches so each group gets the right format and quality setting.",
+      "### Can I resize or compress images during batch conversion?",
+      "Conversion changes the format and, for JPG or WebP output, applies your quality setting, which affects file size. To change pixel dimensions, use the [Image Resizer](/image-resizer); to focus on reducing file size, use the [Image Compressor](/image-compressor). Preparing dimensions before converting usually gives the most predictable results."
     ],
   },
   {
@@ -688,7 +734,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Learn how to convert and resize images while preserving visual quality, avoiding compression artifacts, and keeping your file sizes small.",
     date: "2026-07-15",
-    updatedDate: "2026-11-19",
+    updatedDate: "2026-12-21",
     canonical:
       "https://convertimagenow.com/blog/convert-images-without-losing-quality",
     keywords: [
@@ -757,13 +803,17 @@ export const BLOG_POSTS: BlogPost[] = [
       "Downscaling removes pixels, so choose dimensions that match the final placement. Enlarging a small image does not add real detail and can make edges look soft. Preserve the aspect ratio to avoid stretching, and use the [image resizer](/image-resizer) to set the intended width and height.",
       "## Check transparency and color",
       "JPG does not support transparent pixels. If the source contains transparency, choose PNG or a format that supports alpha rather than exporting to JPG without checking the background. Also compare the result in the application or browser where it will be used, because color profiles and rendering can affect appearance.",
-      "## Frequently asked questions",
+      "## Frequently Asked Questions (FAQ)",
       "### Can I convert JPG to PNG without losing quality?",
-      "PNG output avoids adding another lossy compression step, but it cannot restore image details that were already lost when the source JPG was created. The PNG file may also be much larger.",
+      "PNG output avoids adding another lossy compression step, but it cannot restore image details that were already lost when the source JPG was created. The PNG file may also be much larger. Converting to PNG still makes sense when a tool requires PNG input or you plan further lossless editing.",
       "### Is 100% quality always the best setting?",
-      "A higher quality setting usually retains more detail but can create a larger file. The best setting depends on the image, encoder, and intended display size. Compare actual exports instead of assuming one number is ideal for every image.",
+      "A higher quality setting usually retains more detail but can create a larger file. The best setting depends on the image, encoder, and intended display size. Compare actual exports instead of assuming one number is ideal for every image. A detailed photograph and a flat graphic respond very differently to the same quality setting and encoder.",
       "### Which format preserves image quality best?",
-      "PNG is a common choice for lossless raster graphics. For photographs, a high-quality JPG or WebP may be a more practical size-quality balance. Choose based on the content and whether exact pixel preservation is required."
+      "PNG is a common choice for lossless raster graphics. For photographs, a high-quality JPG or WebP may be a more practical size-quality balance. Choose based on the content and whether exact pixel preservation is required. For website delivery, also compare WebP, which can be smaller than JPG at similar visual quality for many photographs.",
+      "### Does resizing an image reduce its quality?",
+      "Downscaling removes pixels, so the smaller image holds less detail than the original, even though it may look perfectly sharp at its intended display size. Enlarging cannot add real detail and often looks soft. Keep the original dimensions in a master copy and export resized versions for each specific use.",
+      "### Does converting PNG to WebP lose quality?",
+      "It depends on the WebP mode. Lossless WebP preserves every pixel exactly, like PNG, and is typically smaller. Lossy WebP discards some data in exchange for a much smaller file, which suits photographs. Choose lossless for screenshots and graphics where exact edges matter, and compare the exported result either way."
     ],
   },
   {
@@ -771,7 +821,7 @@ export const BLOG_POSTS: BlogPost[] = [
   title: "How to Convert JPEG to JPG Online",
   excerpt: "Fix upload rejections fast with a free online JPEG to JPG converter. Batch process locally in your browser, no uploads, no account, no watermarks.",
   date: "2026-09-11",
-  updatedDate: "2026-09-11",
+  updatedDate: "2026-12-21",
   canonical: "https://convertimagenow.com/blog/online-image-converter-jpeg-to-jpg",
   keywords: ["convert JPEG to JPG", "JPEG to JPG converter", "online image converter", "free JPEG converter", "batch convert images"],
   author: "ConvertImageNow",
@@ -862,7 +912,7 @@ export const BLOG_POSTS: BlogPost[] = [
     
     "Before you head back to whatever form or platform bounced your file, open one of the converted images to confirm it looks right. This takes ten seconds and saves you from re-uploading a broken file twice. If you're running a jpeg to jpg image converter online as part of a recurring workflow, like prepping product photos every week, bookmark the page so you can skip straight to the upload step next time.",
     
-    "## Common questions about converting JPEG to JPG",
+    "## Frequently Asked Questions (FAQ)",
     
     "### Does converting JPEG to JPG lose quality?",
     
@@ -870,17 +920,19 @@ export const BLOG_POSTS: BlogPost[] = [
     
     "### Can I convert JPG to JPEG the other way?",
     
-    "Yes, the same tool works in reverse. Since both extensions describe an identical format, going from online image converter jpg to jpeg just means picking a different label on export, no separate process required.",
+    "Yes, the same tool works in reverse. Since both extensions describe an identical format, going from online image converter jpg to jpeg just means picking a different label on export, no separate process required. Just choose the output extension the receiving form or platform expects, and keep the original file unchanged.",
     
     "JPEG and JPG are two filename extensions for the same image format. A conversion tool may re-encode the image when exporting; simply renaming the extension is often sufficient when the file itself is valid.",
     
     "### Is it safe to convert personal or client photos this way?",
     
-    "The selected image files are processed in your browser rather than uploaded to a conversion server. Review the Privacy Policy for details about general website requests and analytics before using any online service with sensitive files.",
+    "The selected image files are processed in your browser rather than uploaded to a conversion server. Review the Privacy Policy for details about general website requests and analytics before using any online service with sensitive files. That local processing is the main advantage over converters that upload your photos to their own servers.",
     
     "### Does batch conversion mess up file order?",
     
-    "No. Each converted file keeps its original filename (with the new extension), so you can match outputs to inputs without guessing which is which.",
+    "No. Each converted file keeps its original filename (with the new extension), so you can match outputs to inputs without guessing which is which. If two source files share the same name, rename one before converting so the outputs stay easy to tell apart.",
+    "### Can I just rename .jpeg to .jpg instead of converting?",
+    "Often, yes: because JPEG and JPG are the same format, renaming the extension usually works when the file itself is valid. Convert instead when a form still rejects the file, when the image may be corrupted, or when you also want a different quality setting or file size in the exported copy.",
     
     "## Final thoughts on switching between JPEG and JPG",
     
@@ -894,13 +946,13 @@ export const BLOG_POSTS: BlogPost[] = [
   title: "JPG vs WebP: Size, Quality & Speed Compared",
   excerpt: "Comparing JPG vs WebP for your website or online store? See which format wins on file size, image quality, and page load speed for you.",
   date: "2026-09-11",
-  updatedDate: "2026-09-11",
+  updatedDate: "2026-12-21",
   canonical: "https://convertimagenow.com/blog/jpg-vs-webp",
   keywords: ["JPG vs WebP", "image format comparison", "WebP file size", "image optimization", "web performance"],
   author: "ConvertImageNow",
   image: "/blog/jpg-vs-webp/webp-vs-jpg-file-size.webp",
   content: [
-    "You are picking images for a website, an online store, or just trying to shrink a folder of photos, and you keep hitting the same question: **jpg vs webp**, which one actually wins? Every designer, developer, and content creator who takes images seriously eventually faces this choice.",
+    "You are picking images for a website, an online store, or just trying to shrink a folder of photos, and you keep hitting the same question: **jpg vs webp**, which one actually wins? Every designer, developer, and content creator who takes images seriously eventually faces this choice. This page compares the two formats so you can decide; for step-by-step conversion instructions, see [How to Convert JPG to WebP](/blog/jpg-to-webp-guide).",
 
     "## Why your image format choice affects site speed and SEO",
 
@@ -978,7 +1030,18 @@ export const BLOG_POSTS: BlogPost[] = [
 
     "Rather than guessing which format serves your site best, test both on your own images. Compare file size, sharpness, and load time on the actual pages where visitors will see them. That five-minute test tells you more than any benchmark chart ever will.",
 
-    "When you're ready to convert your library, skip the uploads and the compression guesswork. Use ConvertImageNow to create WebP copies in your browser. Compare the converted files with the originals, since lossy output can change image data and results vary by source and quality setting."
+    "When you're ready to convert your library, skip the uploads and the compression guesswork. Use ConvertImageNow to create WebP copies in your browser. Compare the converted files with the originals, since lossy output can change image data and results vary by source and quality setting.",
+    "## Frequently Asked Questions (FAQ)",
+    "### Is WebP always smaller than JPG?",
+    "No. WebP photographs are typically smaller than JPG at similar visual quality — often roughly 25–35% smaller in typical comparisons — but the result depends on the source image, encoder, dimensions, and quality setting. An already well-optimised JPG converted at a very high WebP quality setting can occasionally come out larger.",
+    "### Does WebP support transparency like PNG?",
+    "Yes. Both lossy and lossless WebP support an alpha channel, so a WebP graphic can have a transparent background. JPG cannot store transparency at all. If you need transparency with a small file for a modern website, WebP is usually a lighter option than PNG; compare the exported result.",
+    "### Should I replace every JPG on my website with WebP?",
+    "For most modern websites, serving WebP with a JPG fallback is a practical approach. Check that your CMS, image tools, and audience browsers handle WebP, test representative pages after switching, and keep the original JPG files. Email attachments and files sent to older software are still safer as JPG.",
+    "### Which format is better for product photos?",
+    "WebP usually gives smaller product-photo files at similar quality, which helps category and product pages load faster. Compare a few representative photos at the sizes customers actually see, check fine detail and colour, and keep JPG copies for marketplaces or tools that specifically require JPG uploads.",
+    "### Can I convert WebP back to JPG if a platform rejects it?",
+    "Yes. Open the WebP file in the [Universal Converter](/converter), choose JPG output, and download the result. The JPG cannot recover detail that lossy WebP compression discarded, which is another reason to keep your original JPG masters alongside any WebP delivery copies."
   ]
 },
 {
@@ -986,7 +1049,7 @@ export const BLOG_POSTS: BlogPost[] = [
   title: "How to Convert PNG into JPG Online for Free",
   excerpt: "Convert PNG to JPG online for free in your browser. Learn how JPG quality settings affect file size and why transparent areas become white.",
   date: "2026-09-13",
-  updatedDate: "2026-09-13",
+  updatedDate: "2026-12-21",
   canonical: "https://convertimagenow.com/blog/convert-png-to-jpg-online",
   keywords: ["convert png to jpg", "png to jpg converter", "convert png into jpg online", "png to jpeg", "batch image converter"],
   author: "ConvertImageNow",
@@ -1035,7 +1098,18 @@ export const BLOG_POSTS: BlogPost[] = [
     "## Your images, ready to use",
     "You now have everything you need to convert png into jpg online without touching a single piece of software. Upload your files, pick a quality setting that matches what the image is actually for, and download JPGs that are ready for your website, your online store, or your next email attachment. The total time depends on the number and size of the images and the device being used.",
     "Zero cost, zero sign-up, and zero risk to your original files means there's no reason to keep a PNG around just because converting it felt like a chore before. Batch conversion can help when working with several files, while the quality slider lets you compare output settings.",
-    "Select your PNG files in the free PNG to JPG converter, choose a quality setting, and compare the resulting file sizes. Processing time and size changes depend on the images and your device."
+    "Select your PNG files in the free PNG to JPG converter, choose a quality setting, and compare the resulting file sizes. Processing time and size changes depend on the images and your device.",
+    "## Frequently Asked Questions (FAQ)",
+    "### What happens to transparency when I convert PNG to JPG?",
+    "JPG cannot store transparent pixels, so transparent areas are flattened onto a solid background, usually white. That is fine for photographs but can look wrong for logos or cut-outs placed on coloured pages. If you need transparency, keep PNG or use WebP, and always check the converted JPG before publishing it.",
+    "### Does converting PNG to JPG lose quality?",
+    "Yes, some data is discarded because JPG uses lossy compression, and the amount depends on your quality setting. At a medium-to-high setting, most photographs show little visible difference at normal sizes, while text and sharp edges may soften. Keep the PNG original as your master copy either way.",
+    "### Why is my JPG sometimes larger than the PNG?",
+    "Simple graphics, screenshots, and images with large flat-colour areas can compress extremely well as PNG, while JPG adds data to describe edges it struggles with. A very high JPG quality setting can also inflate the file. Compare actual outputs and keep whichever format is smaller and cleaner for that image.",
+    "### Can I convert several PNG files to JPG at once?",
+    "Yes. Select multiple PNG files in the [PNG to JPG converter](/png-to-jpg), choose one quality setting for the batch, and download the finished JPGs individually or together as a ZIP archive. Spot-check a few results, especially images with text or transparency, before deleting or archiving the original PNG files.",
+    "### Are my PNG files uploaded to a server during conversion?",
+    "No. Selected image data is processed locally in your browser using image decoding and Canvas APIs, rather than sent to a conversion server. The website still makes ordinary requests to load pages and resources, which the Privacy Policy describes; your original files on your device are never overwritten."
   ]
 },
  {
@@ -1044,7 +1118,7 @@ export const BLOG_POSTS: BlogPost[] = [
   excerpt:
     "Learn how to convert JPG, PNG, WebP, and AVIF images in your browser, compare output settings, and download files without sending selected image data to a conversion server.",
   date: "2026-09-15",
-  updatedDate: "2026-09-15",
+  updatedDate: "2026-12-21",
   canonical:
     "https://convertimagenow.com/blog/how-to-use-free-online-image-converter",
   image: "/blog/how-to-use-free-online-image-converter/laptop-desk.jpg",
@@ -1058,6 +1132,8 @@ export const BLOG_POSTS: BlogPost[] = [
   ],
   author: "ConvertImageNow",
   content: [
+    "To use a free online image converter, open the tool in your browser, select your JPG, PNG, WebP, or AVIF files, choose an output format and quality setting, then download the converted images individually or as a ZIP. With ConvertImageNow, selected image data is processed locally in your browser rather than uploaded to a conversion server, and no account or watermark is involved.",
+
     "## Why use an online image converter",
 
     "Desktop software like Photoshop or GIMP can convert images, but may require installation, a paid license, or time to learn. An **online image converter** can be convenient when you want to work in a browser without installing a separate desktop application.",
@@ -1154,7 +1230,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
     "### Matching format to purpose",
 
-    "Grab **JPG** for photographs and marketplace listings since it compresses well and every platform accepts it. Reach for **PNG** when you need a transparent background, like a logo or icon overlaid on other content. Consider **WebP** or **AVIF** for websites, then compare their output size and visual quality with JPG on representative images. Browser, publishing-tool, and audience compatibility should also guide the choice. Read the [JPG vs WebP comparison](/blog/jpg-vs-webp) and [AVIF guide](/blog/what-is-avif) for more detail.",
+    "Grab **JPG** for photographs and marketplace listings since it compresses well and every platform accepts it. Reach for **PNG** when you need a transparent background, like a logo or icon overlaid on other content. Consider **WebP** for websites, then compare its output size and visual quality with JPG on representative images. Note that ConvertImageNow accepts AVIF as an input where your browser can decode it, while its converter exports JPG, PNG, or WebP. Browser, publishing-tool, and audience compatibility should also guide the choice. Read the [JPG vs WebP comparison](/blog/jpg-vs-webp) and [AVIF guide](/blog/what-is-avif) for more detail.",
 
     "> Pick the format for where the image lives, not the format you're used to.",
 
@@ -1165,9 +1241,47 @@ export const BLOG_POSTS: BlogPost[] = [
     "| JPG | Photos, marketplaces | No | Small to medium |",
     "| PNG | Logos, graphics | Yes | Larger |",
     "| WebP | Websites, faster loads | Yes | Small |",
-    "| AVIF | Max compression | Yes | Smallest |",
+    "| AVIF | Max compression (input here) | Yes | Yes | Often smallest |",
 
     "Unsure which one fits your project? Run the same file through each option and compare the results side by side before you commit.",
+
+    "## Batch conversion and ZIP downloads",
+
+    "Batch conversion is where a browser converter saves the most time. Instead of repeating the same steps for every product photo or screenshot, select the whole set at once, apply one output format and quality setting, and let the queue work through the files sequentially. When conversion finishes, download individual results or grab everything together as a single ZIP archive, which keeps filenames recognisable with their new extensions.",
+
+    "A few habits make batches go smoothly. Group files by purpose first — photographs in one batch, logos and screenshots in another — because they usually want different output formats. Test your settings on one representative image before converting fifty. Keep the originals in a separate folder until you have spot-checked the outputs, so re-converting with different settings is always possible. Very large batches depend on your device and browser memory, so splitting a huge folder into smaller groups is sensible if processing slows down. For the full workflow, see [How to Batch Convert Images](/blog/batch-convert-images).",
+
+    "## Privacy: what local processing means",
+
+    "Many online converters upload your files to their servers, convert them there, and send the results back. That is convenient, but it means personal photos, client work, or scanned documents leave your device and sit, at least briefly, on infrastructure you do not control. A browser-based converter works differently: the page loads once, and the actual decoding and re-encoding happen on your own device using browser image decoding and the Canvas API.",
+
+    "With ConvertImageNow, selected image data is processed in your browser rather than sent to a conversion server. The website still makes ordinary network requests to load pages and resources, and analytics are described in the [privacy policy](/privacy-policy), so read it before using any online tool with sensitive files. Local processing also means conversion speed depends on your device: a modern laptop handles large batches quickly, while an older phone may take longer with high-resolution photos.",
+
+    "## Troubleshooting common converter problems",
+
+    "- **A file is rejected:** the converter accepts JPG, PNG, WebP, and AVIF inputs. HEIC photos from iPhones and TIFF scans are not accepted; convert HEIC with your device first (see [How to Convert HEIC to JPG](/blog/how-to-convert-heic-to-jpg)), then use the resulting JPG here.",
+    "- **The output file is larger than the original:** this happens when a simple graphic or screenshot converts from PNG to a high-quality JPG, or when the source was already well optimised. Compare formats and quality settings, and keep whichever output is genuinely smaller and cleaner.",
+    "- **The converted image looks blurry or blocky:** the quality setting is probably too low for that image, especially around text and sharp edges. Re-convert from the original at a higher setting rather than re-saving the blurry copy, which would compound the damage.",
+    "- **Transparent areas turned white:** JPG cannot store transparency, so transparent pixels are flattened onto a solid background. Choose PNG or WebP output when the image needs a transparent background, such as a logo or product cut-out.",
+    "- **Conversion is slow or a large file fails:** very high-resolution images need substantial browser memory, and images above 40 megapixels are refused to protect the tab from crashing. Resize oversized images first with the [Image Resizer](/image-resizer), or convert fewer files at a time.",
+    "- **You cannot find the download:** converted files save to your browser's usual downloads folder, and ZIP archives need to be opened before the images inside can be used. Check there before converting again.",
+
+    "## Frequently Asked Questions (FAQ)",
+
+    "### Is the online image converter really free?",
+    "Yes. ConvertImageNow's browser-based converter is free to use without an account, and converted images carry no watermark. Select your files, choose JPG, PNG, or WebP output, and download the results. As with any online service, review the privacy policy to understand ordinary website requests and analytics before converting sensitive files.",
+
+    "### Which image formats can I convert?",
+    "You can bring in JPG, PNG, WebP, and AVIF files — AVIF decoding depends on your browser — and export JPG, PNG, or WebP. That covers the formats most people meet from cameras, screenshots, and design tools. HEIC and TIFF are not accepted, so convert those with your device or editor first.",
+
+    "### Will converting reduce my image quality?",
+    "It depends on the output format and settings. PNG output is lossless, while JPG and WebP output apply lossy compression controlled by the quality slider. Start with a medium-to-high setting for photographs, compare the result at its intended display size, and always keep the original file as your master copy.",
+
+    "### Can I convert many images at the same time?",
+    "Yes. Select multiple files, apply one output format and quality setting to the whole queue, and download the finished images individually or as a ZIP archive. Practical batch size depends on your device and browser memory, so split very large folders into smaller groups if processing becomes slow.",
+
+    "### Are my images uploaded when I convert them online?",
+    "Not with ConvertImageNow: selected image data is decoded and re-encoded locally in your browser rather than sent to a conversion server. The page itself loads over the network like any website, and the privacy policy explains those ordinary requests, but your image files stay on your device during conversion.",
 
     "## Converting images the easy way",
 
