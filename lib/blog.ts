@@ -262,7 +262,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "## How Much Smaller Is WebP?",
       "Results vary by image, but typical ranges reported for comparable visual quality are: lossy WebP photographs are often roughly 25–35% smaller than equivalent JPG files, and lossless WebP graphics are often roughly 20–30% smaller than equivalent PNG files. Treat these as typical ranges, not guarantees — some images compress better than others, and a poorly chosen quality setting can erase the advantage. The reliable method is to convert a copy and compare the actual file size and appearance, which the [JPG to WebP converter](/jpg-to-webp) lets you do in your browser before downloading.",
       "## Browser and Software Support",
-      "WebP is supported in current versions of Chrome, Edge, Firefox, Safari, and Opera, on desktop and mobile. Safari added support in version 14 (2020), so any reasonably up-to-date Apple device handles WebP; very old browsers and some older desktop software may not. Most modern image editors open WebP, but some older tools, printers' workflows, and upload forms still expect JPG or PNG. If a service rejects your WebP file, converting back to JPG with the [Universal Converter](/converter) takes seconds.",
+      "WebP is supported in current versions of Chrome, Edge, Firefox, Safari, and Opera, on desktop and mobile. Safari added support in version 14 (2020), so any reasonably up-to-date Apple device handles WebP; very old browsers and some older desktop software may not. Most modern image editors open WebP, but some older tools, printers' workflows, and upload forms still expect JPG or PNG. If a service rejects your WebP file, converting back to JPG with the [WebP to JPG converter](/webp-to-jpg) takes seconds; for transparent graphics, the [WebP to PNG converter](/webp-to-png) preserves the alpha channel.",
       "## WebP vs JPG",
       "For website photographs, WebP usually wins on size at similar quality and adds optional transparency that JPG cannot offer. JPG still wins on universal compatibility: every device, app, and upload form accepts it, which makes JPG the safer choice for email attachments, documents, and sharing outside the web. A common professional approach is to serve WebP on the website while keeping JPG originals as masters.",
       "## WebP vs PNG",
@@ -291,7 +291,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "### Can all browsers open WebP?",
       "All major modern browsers can, including Safari from version 14 onward. Very old browsers and some older desktop applications cannot, which is why keeping JPG/PNG originals is wise.",
       "### How do I open a WebP file I downloaded?",
-      "Drag it into any modern browser, or open it with a current image editor. If you need JPG instead, convert it with the [Universal Converter](/converter).",
+      "Drag it into any modern browser, or open it with a current image editor. If you need JPG instead, convert it with the [WebP to JPG converter](/webp-to-jpg), or use the [WebP to PNG converter](/webp-to-png) to keep transparency.",
       "### Should I convert my whole photo library to WebP?",
       "For a website, converting delivery copies is worthwhile. For your personal archive, keep the originals untouched and generate WebP copies only where smaller size helps.",
       "## Final Thoughts",
@@ -1016,7 +1016,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
     "Here's a workflow for comparing output quality and file size:",
 
-    "1. Open the ConvertImageNow converter and drag your JPG or WebP files into the browser window.",
+    "1. Open the [JPG to WebP converter](/jpg-to-webp) for JPG files, the [WebP to JPG converter](/webp-to-jpg) for WebP files, and drag your images into the browser window.",
     "2. Choose your target format, JPG, PNG, or WebP, depending on where the image is headed.",
     "3. Adjust the **quality slider** and preview the result before exporting, since the right quality setting depends on the image; compare the output before using it.",
     "4. Add multiple images to the queue. The converter processes them sequentially and can package completed files in a ZIP archive.",

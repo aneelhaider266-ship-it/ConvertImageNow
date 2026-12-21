@@ -64,8 +64,13 @@ const LIVE_TOOLS = [
   },
   {
     title: "WebP to JPG Converter",
-    desc: "Convert WebP images to JPG in the universal converter",
-    href: "/converter",
+    desc: "Convert WebP images to JPG for forms, apps, and older software",
+    href: "/webp-to-jpg",
+  },
+  {
+    title: "WebP to PNG Converter",
+    desc: "Convert WebP images to PNG while preserving transparency",
+    href: "/webp-to-png",
   },
   {
     title: "AVIF to PNG Converter",
